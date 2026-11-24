@@ -1,0 +1,26 @@
+TME-Warenkorb Serie Rev 1.1 (50 Kits + Reserve) - Import: Warenkorb > "Aus Datei importieren" (Symbol;Menge)
+Stand 23.11.2026, Stückzahlen = 50 Kits + ca. 5-10 % Reserve
+
+Symbol             Bauteil                              Position(en)            pro Kit  bestellt
+FG28X7R1H104KNT06  100nF X7R 50V, RM 5mm                C1-C21                  21       1100
+CD74HCT125E        74HCT125 DIP-14 (Pegelwandler)       U2                      1        55
+ICVT-14P           IC-Sockel DIP-14                     U2                      1        55
+UVR1C471MPD        Elko 470uF 16V, D8x11.5, RM3.5       C22                     1        55
+MF0W4FF3300A50     330 Ohm 0207 1% 0,25W                R1 (LED-Daten)          1        60
+MF0W4FF1000A50     100 Ohm 0207 1% 0,25W                R2                      1        60
+MF0W4FF1004A50     1 MOhm 0207 1% 0,25W                 R3 (SD-Pull-up)         1        60
+TACT-65K-F         Taster 6x6 THT                       SW1, SW2                2        110
+JS202011CQN        Schiebeschalter DPDT                 SW3                     1        55
+1N5817-DC          Schottky 1A DO-41                    D21                     1        55
+PJ-102AH           Hohlbuchse 5,5/2,1                   J5 (optional)           1        55
+ZL262-20SG         Buchsenleiste 1x20                   Pico-Sockel             2        105
+ZL262-40SG         Buchsenleiste 1x40, ablängen         J1 (4), J2 (3), J3 (7)  1        55
+TFF-M3X12/DR123    Abstandsbolzen M3x12 I/I             H1-H4                   4        210
+
+NICHT im Warenkorb / noch zu klären:
+- Schrauben M3x6 (8 pro Kit = 2 je Bolzen bei Innen/Innen-Gewinde) -> ca. 420 Stk, Symbol bei TME aussuchen
+- PTC F1 (MF-RHT200 o. ä., Raster wie Footprint) -> Farnell / andere Quelle
+- WS2812D-F8 LEDs -> Electrokit (bereits bestellt)
+- Pico 2 W / Pico 2 / USB-C-Board -> BerryBase o. ä.
+- Optional: OLED 0,96", MAX98357A + Lautsprecher, Mikrofon-Modul, Piezo (RM 5 oder 7,6 mm!)
+- Optional: Stiftleisten für J4 (LED OUT, 3-pol.) und J6 (Erweiterung, 10-pol.)

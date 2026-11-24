@@ -1,0 +1,653 @@
+{
+ "version": 1,
+ "author": "Weihnachtsloeten 2026",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "wokwi-pi-pico",
+   "id": "pico",
+   "top": 180,
+   "left": 330,
+   "attrs": {
+    "env": "micropython-20231227-v1.22.0"
+   }
+  },
+  {
+   "type": "board-ssd1306",
+   "id": "oled",
+   "top": 60,
+   "left": 330,
+   "attrs": {
+    "i2cAddress": "0x3c"
+   }
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "btn1",
+   "top": 420,
+   "left": 300,
+   "attrs": {
+    "color": "green",
+    "label": "SW1 Modus"
+   }
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "btn2",
+   "top": 420,
+   "left": 420,
+   "attrs": {
+    "color": "blue",
+    "label": "SW2"
+   }
+  },
+  {
+   "type": "wokwi-buzzer",
+   "id": "bz1",
+   "top": 300,
+   "left": 560,
+   "attrs": {
+    "volume": "0.1"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r2",
+   "top": 280,
+   "left": 500,
+   "attrs": {
+    "value": "100"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "sw3",
+   "top": 420,
+   "left": 560,
+   "attrs": {
+    "label": "SW3 USB/DC"
+   }
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d1",
+   "top": 185,
+   "left": 120,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d2",
+   "top": 168,
+   "left": 124,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d3",
+   "top": 136,
+   "left": 149,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d4",
+   "top": 123,
+   "left": 196,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d5",
+   "top": 146,
+   "left": 244,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d6",
+   "top": 194,
+   "left": 264,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d7",
+   "top": 247,
+   "left": 244,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d8",
+   "top": 295,
+   "left": 196,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d9",
+   "top": 337,
+   "left": 149,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d10",
+   "top": 370,
+   "left": 124,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d11",
+   "top": 383,
+   "left": 120,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d12",
+   "top": 370,
+   "left": 116,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d13",
+   "top": 337,
+   "left": 91,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d14",
+   "top": 295,
+   "left": 44,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d15",
+   "top": 247,
+   "left": -4,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d16",
+   "top": 194,
+   "left": -24,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d17",
+   "top": 146,
+   "left": -4,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d18",
+   "top": 123,
+   "left": 44,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d19",
+   "top": 136,
+   "left": 91,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-neopixel",
+   "id": "d20",
+   "top": 168,
+   "left": 116,
+   "attrs": {}
+  }
+ ],
+ "connections": [
+  [
+   "pico:GP0",
+   "d1:DIN",
+   "green",
+   []
+  ],
+  [
+   "d1:DOUT",
+   "d2:DIN",
+   "green",
+   []
+  ],
+  [
+   "d2:DOUT",
+   "d3:DIN",
+   "green",
+   []
+  ],
+  [
+   "d3:DOUT",
+   "d4:DIN",
+   "green",
+   []
+  ],
+  [
+   "d4:DOUT",
+   "d5:DIN",
+   "green",
+   []
+  ],
+  [
+   "d5:DOUT",
+   "d6:DIN",
+   "green",
+   []
+  ],
+  [
+   "d6:DOUT",
+   "d7:DIN",
+   "green",
+   []
+  ],
+  [
+   "d7:DOUT",
+   "d8:DIN",
+   "green",
+   []
+  ],
+  [
+   "d8:DOUT",
+   "d9:DIN",
+   "green",
+   []
+  ],
+  [
+   "d9:DOUT",
+   "d10:DIN",
+   "green",
+   []
+  ],
+  [
+   "d10:DOUT",
+   "d11:DIN",
+   "green",
+   []
+  ],
+  [
+   "d11:DOUT",
+   "d12:DIN",
+   "green",
+   []
+  ],
+  [
+   "d12:DOUT",
+   "d13:DIN",
+   "green",
+   []
+  ],
+  [
+   "d13:DOUT",
+   "d14:DIN",
+   "green",
+   []
+  ],
+  [
+   "d14:DOUT",
+   "d15:DIN",
+   "green",
+   []
+  ],
+  [
+   "d15:DOUT",
+   "d16:DIN",
+   "green",
+   []
+  ],
+  [
+   "d16:DOUT",
+   "d17:DIN",
+   "green",
+   []
+  ],
+  [
+   "d17:DOUT",
+   "d18:DIN",
+   "green",
+   []
+  ],
+  [
+   "d18:DOUT",
+   "d19:DIN",
+   "green",
+   []
+  ],
+  [
+   "d19:DOUT",
+   "d20:DIN",
+   "green",
+   []
+  ],
+  [
+   "d1:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d1:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d2:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d2:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d3:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d3:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d4:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d4:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d5:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d5:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d6:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d6:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d7:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d7:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d8:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d8:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d9:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d9:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d10:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d10:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d11:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d11:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d12:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d12:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d13:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d13:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d14:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d14:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d15:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d15:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d16:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d16:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d17:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d17:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d18:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d18:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d19:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d19:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "d20:VDD",
+   "pico:VBUS",
+   "red",
+   []
+  ],
+  [
+   "d20:VSS",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "oled:SDA",
+   "pico:GP4",
+   "blue",
+   []
+  ],
+  [
+   "oled:SCL",
+   "pico:GP5",
+   "violet",
+   []
+  ],
+  [
+   "oled:VCC",
+   "pico:3V3",
+   "red",
+   []
+  ],
+  [
+   "oled:GND",
+   "pico:GND.8",
+   "black",
+   []
+  ],
+  [
+   "btn1:1.l",
+   "pico:GP15",
+   "green",
+   []
+  ],
+  [
+   "btn1:2.l",
+   "pico:GND.4",
+   "black",
+   []
+  ],
+  [
+   "btn2:1.l",
+   "pico:GP14",
+   "green",
+   []
+  ],
+  [
+   "btn2:2.l",
+   "pico:GND.4",
+   "black",
+   []
+  ],
+  [
+   "pico:GP16",
+   "r2:1",
+   "orange",
+   []
+  ],
+  [
+   "r2:2",
+   "bz1:2",
+   "orange",
+   []
+  ],
+  [
+   "bz1:1",
+   "pico:GND.6",
+   "black",
+   []
+  ],
+  [
+   "sw3:2",
+   "pico:GP22",
+   "yellow",
+   []
+  ],
+  [
+   "sw3:1",
+   "pico:GND.6",
+   "black",
+   []
+  ]
+ ],
+ "dependencies": {}
+}

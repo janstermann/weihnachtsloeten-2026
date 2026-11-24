@@ -1,0 +1,10 @@
+(fp_lib_table
+	(version 7)
+	(lib
+		(name "Weihnachtsloeten")
+		(type KiCad)
+		(uri "${KIPRJMOD}/Weihnachtsloeten.pretty")
+		(options "")
+		(descr "Projekt-Footprints Weihnachtsloeten 2026")
+	)
+)

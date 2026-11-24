@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtslöten 2026 – Aufbauanleitung</title>
+<meta name="description" content="Schritt-für-Schritt-Aufbauanleitung für das leuchtende Krankikom-Herz vom Weihnachtslöten 2026 – mit Löt-Grundlagen und Sicherheitstipps.">
+<meta name="theme-color" content="#15171b">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="hero">
+  <!-- Header-Grafik: Datei img/header-comic.jpg ablegen (Seitenverhältnis ca. 3:1), dann erscheint sie hier automatisch. -->
+  <figure class="hero-comic">
+    <div class="placeholder">Hier kommt der Comic hin<br><small>(img/header-comic.jpg, ca. 3:1)</small></div>
+    <img src="img/header-comic.jpg" alt="Comic: Weihnachtslöten bei Krankikom" onerror="this.remove()">
+  </figure>
+  <div class="hero-text">
+    <p class="kicker">Krankikom · Weihnachtslöten 2026</p>
+    <h1>Das leuchtende Herz – Aufbauanleitung</h1>
+    <p class="lead">Aus einer Platine und einer Tüte voller Bauteile wird ein Herz mit 20 bunten LEDs, 14 Lichteffekten und einem kleinen Computer im Bauch. Diese Anleitung führt dich Schritt für Schritt hin, auch wenn du noch nie gelötet hast.</p>
+    <ul class="facts">
+      <li>⏱️ 2–3 Stunden</li>
+      <li>🔰 für Einsteiger</li>
+      <li>💡 20 RGB-LEDs</li>
+      <li>🧠 Raspberry Pi Pico</li>
+      <li>🔌 USB oder 5-V-Netzteil</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Inhalt">
+  <ul>
+    <li><a href="#sicherheit">Sicherheit</a></li>
+    <li><a href="#loeten">Löten lernen</a></li>
+    <li><a href="#tuete">Bauteile</a></li>
+    <li><a href="#platine">Die Platine</a></li>
+    <li><a href="#rueckseite">Rückseite</a></li>
+    <li><a href="#vorderseite">Vorderseite</a></li>
+    <li><a href="#leds">LEDs</a></li>
+    <li><a href="#start">Inbetriebnahme</a></li>
+    <li><a href="#bedienung">Bedienung</a></li>
+    <li><a href="#extras">Extras</a></li>
+    <li><a href="#hilfe">Fehlersuche</a></li>
+    <li><a href="#weiter">Weiter basteln</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ===================================================== -->
+<section class="chapter" id="sicherheit">
+  <span class="chapter-num">Kapitel 1</span>
+  <h2>Sicherheit zuerst</h2>
+  <p class="intro">Löten ist nicht gefährlich, wenn man ein paar Regeln kennt. Bitte einmal komplett lesen, bevor der Lötkolben heiß wird.</p>
+
+  <ul class="safety">
+    <li><span class="ico">🔥</span><b>Die Spitze ist über 300 °C heiß</b>Nie an die Spitze oder das Metallrohr fassen, auch nicht „nur kurz“. Der Lötkolben gehört immer in seinen Ständer, nie auf den Tisch.</li>
+    <li><span class="ico">🌬️</span><b>Dämpfe nicht einatmen</b>Der Rauch kommt vom Flussmittel im Lötzinn. Kopf nicht direkt über die Lötstelle halten, Absaugung oder Lüfter einschalten, Raum lüften.</li>
+    <li><span class="ico">🧒</span><b>Kinder nie unbeaufsichtigt</b>Kinder löten nur mit einem Erwachsenen direkt daneben. Für Jüngere: Der Erwachsene hält den Lötkolben, das Kind führt das Zinn – so lernt man es am besten.</li>
+    <li><span class="ico">👓</span><b>Beinchen fliegen weit</b>Beim Abknipsen den Draht festhalten oder die Platine nach unten drehen. Eine Brille oder Schutzbrille schützt die Augen.</li>
+    <li><span class="ico">🧼</span><b>Hände waschen</b>Lötzinn kann Blei enthalten. Nach dem Löten Hände waschen und am Lötplatz nicht essen oder trinken.</li>
+    <li><span class="ico">🔌</span><b>Nie unter Strom löten</b>Vor dem Löten immer USB-Kabel und Netzteil abziehen. Erst wieder einstecken, wenn du testen willst.</li>
+    <li><span class="ico">🧯</span><b>Ordnung am Platz</b>Kabel nicht über den heißen Kolben legen, nichts Brennbares (Papier, Servietten, Deko) direkt neben den Ständer.</li>
+    <li><span class="ico">💧</span><b>Wenn's doch passiert</b>Verbrennung sofort 10–15 Minuten unter fließendem, nicht eiskaltem Wasser kühlen. Kein Eis, keine Hausmittel. Bei größeren Verbrennungen ärztliche Hilfe holen.</li>
+  </ul>
+
+  <div class="callout gold">
+    <strong>Für Eltern</strong>
+    <p>Das Herz eignet sich für Kinder ab etwa 10 Jahren in Begleitung. Die Bauteile sind groß und gut zu greifen. Plant ruhig Pausen ein – zwei Stunden konzentriertes Löten sind auch für Erwachsene anstrengend.</p>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<section class="chapter" id="loeten">
+  <span class="chapter-num">Kapitel 2</span>
+  <h2>Werkzeug und Löten in 3 Minuten</h2>
+
+  <div class="grid-2">
+    <div>
+      <h3>Das brauchst du am Platz</h3>
+      <ul>
+        <li>Lötkolben mit feiner Spitze, eingestellt auf 330–350 °C</li>
+        <li>Lötzinn 0,8–1 mm mit Flussmittelkern</li>
+        <li>Seitenschneider und Pinzette</li>
+        <li>Nasser Schwamm oder Messingwolle zum Abstreifen der Spitze</li>
+        <li>Entlötlitze für Korrekturen</li>
+        <li>Platinenhalter oder „dritte Hand“</li>
+        <li>USB-Kabel, das Daten kann (nicht nur ein Ladekabel)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Die drei Lötregeln</h3>
+      <ol class="rules">
+        <li><b>Erst wärmen.</b> Die Spitze gleichzeitig an Pad <em>und</em> Beinchen halten, 1–2 Sekunden.</li>
+        <li><b>Zinn an die Lötstelle, nicht an die Spitze.</b> Das Zinn soll von selbst um das Beinchen fließen.</li>
+        <li><b>Erst Zinn weg, dann Kolben weg.</b> Danach nicht wackeln, bis die Stelle erstarrt ist.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <strong>So sieht eine gute Lötstelle aus</strong>
+    <p>Glänzend und kegelförmig wie ein kleiner Vulkan, der das Beinchen umschließt. Eine Kugel oder ein matter Klumpen heißt: kurz nachheizen, eventuell einen Hauch Zinn dazu. Zwei Lötstellen, die zusammengelaufen sind (Zinnbrücke), mit Entlötlitze trennen.</p>
+  </div>
+  <div class="callout info">
+    <strong>Weitere Tipps</strong>
+    <p>Pro Lötstelle maximal 3–4 Sekunden, besonders bei den LEDs. Lieber abkühlen lassen und neu ansetzen. Die Spitze vor dem Ablegen mit etwas frischem Zinn benetzen, dann hält sie länger. Beinchen erst nach dem Löten knapp über der Lötstelle abknipsen.</p>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<section class="chapter" id="tuete">
+  <span class="chapter-num">Kapitel 3</span>
+  <h2>Was ist in der Tüte?</h2>
+  <p class="intro">Leg alles vor dir aus und hake ab. Die roten Einträge in der letzten Spalte sind die Teile, bei denen die Richtung wichtig ist.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Teil</th><th>Name auf der Platine</th><th>Anzahl</th><th>Seite</th><th>Woran erkennen</th><th>Richtung?</th></tr></thead>
+      <tbody>
+        <tr><td>RGB-LED WS2812D (8 mm)</td><td>D1–D20</td><td>20</td><td>vorne</td><td>milchig weiß, 4 Beine</td><td class="dir">ja, Flachseite</td></tr>
+        <tr><td>Keramikkondensator 100 nF</td><td>C1–C20 (vorne), C21 (hinten)</td><td>21</td><td>beide</td><td>kleine Scheibe, Aufdruck „104“</td><td>nein</td></tr>
+        <tr><td>Taster</td><td>SW1, SW2</td><td>2</td><td>vorne</td><td>6 × 6 mm, 4 Beine</td><td>passt nur 2 Arten</td></tr>
+        <tr><td>Widerstand 330 Ω</td><td>R1</td><td>1</td><td>hinten</td><td>orange-orange-schwarz-schwarz-braun</td><td>nein</td></tr>
+        <tr><td>Widerstand 100 Ω</td><td>R2</td><td>1</td><td>hinten</td><td>braun-schwarz-schwarz-schwarz-braun</td><td>nein</td></tr>
+        <tr><td>Widerstand 1 MΩ</td><td>R3</td><td>1</td><td>hinten</td><td>braun-schwarz-schwarz-gelb-braun</td><td>nein</td></tr>
+        <tr><td>Schottky-Diode 1N5817</td><td>D21</td><td>1</td><td>hinten</td><td>schwarz mit silbernem Ring</td><td class="dir">ja, Ring</td></tr>
+        <tr><td>IC-Sockel 14-polig + Chip 74HCT125</td><td>U2</td><td>1 + 1</td><td>hinten</td><td>Sockel und Chip haben eine Kerbe</td><td class="dir">ja, Kerbe</td></tr>
+        <tr><td>Schiebeschalter</td><td>SW3 „Quelle“</td><td>1</td><td>hinten</td><td>kleiner Schalter, 6 Beine</td><td>nein</td></tr>
+        <tr><td>Elko 470 µF</td><td>C22</td><td>1</td><td>hinten</td><td>Becher mit hellem Streifen</td><td class="dir">ja, Minus-Streifen</td></tr>
+        <tr><td>Hohlbuchse 5,5/2,1 mm</td><td>J5</td><td>1</td><td>hinten</td><td>schwarzer Block</td><td>passt nur 1 Art</td></tr>
+        <tr><td>Rückstellende Sicherung (PTC)</td><td>F1</td><td>1</td><td>hinten</td><td>flaches Plättchen, 2 Beine</td><td>nein</td></tr>
+        <tr><td>Buchsenleiste 20-polig</td><td>für U1 (Pico)</td><td>2</td><td>hinten</td><td>lange schwarze Leiste</td><td>nein</td></tr>
+        <tr><td>Pico-Board (vorprogrammiert)</td><td>U1</td><td>1</td><td>hinten (gesteckt)</td><td>kleine Platine mit USB-Buchse</td><td class="dir">ja, USB nach unten</td></tr>
+        <tr><td>Abstandsbolzen M3 + Schrauben</td><td>Löcher in den Ecken</td><td>4 + 4</td><td>hinten</td><td>Metallhülsen</td><td>–</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout info">
+    <strong>Farbringe sind schwer zu lesen?</strong>
+    <p>Kein Problem: Je nach Hersteller sehen die Farben unterschiedlich aus. Im Zweifel mit einem Multimeter messen oder bei uns fragen.</p>
+  </div>
+  <p>Optionale Extras (Display, Mikrofon, Verstärker, Piezo …) liegen nur in manchen Tüten. Die baust du ganz am Ende ein, siehe <a href="#extras">Extras</a>.</p>
+</section>
+
+<!-- ===================================================== -->
+<section class="chapter" id="platine">
+  <span class="chapter-num">Kapitel 4</span>
+  <h2>Die Platine kennenlernen</h2>
+  <p class="intro">Vorne ist die Schauseite mit dem goldenen Herz. Dort sitzen nur die LEDs, ihre kleinen Kondensatoren und die beiden Taster. Alles andere kommt auf die Rückseite.</p>
+  <div class="grid-2">
+    <figure><img src="img/herz-vorne.jpg" alt="Vorderseite des fertigen Herzens mit 20 LEDs" loading="lazy"><figcaption>Vorderseite: LEDs, Kondensatoren, Taster</figcaption></figure>
+    <figure><img src="img/herz-hinten.jpg" alt="Rückseite mit Pico, Chip und weiteren Bauteilen" loading="lazy"><figcaption>Rückseite: Elektronik und Pico</figcaption></figure>
+  </div>
+  <div class="callout gold">
+    <strong>Das Wichtigste zum Verständnis</strong>
+    <p>Ein Bauteil steckst du immer auf der Seite ein, auf der es sitzen soll – und lötest es auf der <em>anderen</em> Seite fest. Teile der Rückseite lötest du also von vorne, die LEDs von hinten.</p>
+    <p>Alle Bauteilnamen (D1, C5, R2 …) stehen auf der Rückseite. Die Vorderseite bleibt bewusst „sauber“.</p>
+  </div>
+  <p><b>Reihenfolge:</b> Erst die Rückseite komplett, dann die Vorderseite. Innerhalb einer Seite die flachen Teile zuerst – dann liegt die Platine beim Löten flach auf und nichts fällt heraus.</p>
+</section>
+
+<!-- ===================================================== -->
+<section class="chapter" id="rueckseite">
+  <span class="chapter-num">Kapitel 5</span>
+  <h2>Rückseite bestücken</h2>
+  <p class="intro">Die Zahlen im Bild entsprechen den Schritten unten. Bauteil von hinten einstecken, Platine umdrehen, vorne löten, Beinchen abknipsen.</p>
+  <figure><img src="img/plan-rueckseite.jpg" alt="Bestückungsplan der Rückseite mit nummerierten Bauteilen" loading="lazy"><figcaption>Bestückungsplan Rückseite (so wie du draufschaust)</figcaption></figure>
+
+  <p class="progress" data-progress="back"></p>
+  <ol class="steps" data-group="back">
+    <li data-step="1" style="--badge:#ff5a5f">
+      <h4>Widerstände R1, R2, R3</h4>
+      <p>Beinchen direkt am Körper rechtwinklig abbiegen, einstecken, auf der anderen Seite leicht auseinanderbiegen, damit sie nicht herausfallen. <b>Nicht verwechseln:</b> R1 = 330 Ω, R2 = 100 Ω, R3 = 1 MΩ. Die Richtung ist egal.</p>
+    </li>
+    <li data-step="2" style="--badge:#ffb400">
+      <h4>Diode D21</h4>
+      <p>Der <b>silberne Ring</b> zeigt zum Strich im Aufdruck (Seite mit dem „K“). Falsch herum funktioniert später das Netzteil nicht.</p>
+      <div class="detail"><img src="img/detail-d21.jpg" alt="Aufdruck D21 mit Strich auf der K-Seite" loading="lazy"></div>
+    </li>
+    <li data-step="3" style="--badge:#3ec6ff">
+      <h4>IC-Sockel U2</h4>
+      <p>Die <b>Kerbe im Sockel</b> zeigt zur Kerbe im Aufdruck. Erst zwei gegenüberliegende Ecken löten, prüfen, ob der Sockel plan aufliegt (sonst kurz nachheizen und andrücken), dann den Rest. Den Chip setzt du erst später ein.</p>
+      <div class="detail"><img src="img/detail-u2.jpg" alt="Aufdruck U2 mit Kerbe oben" loading="lazy"></div>
+    </li>
+    <li data-step="4" style="--badge:#7bd88f">
+      <h4>Kondensator C21</h4>
+      <p>Ein 100-nF-Kondensator neben dem Sockel. Die Richtung ist egal.</p>
+    </li>
+    <li data-step="5" style="--badge:#c792ea">
+      <h4>Schiebeschalter SW3 „Quelle“</h4>
+      <p>Muss plan aufliegen, sonst wackelt er später. Mit einem Bein anfangen, Sitz prüfen, dann die übrigen.</p>
+    </li>
+    <li data-step="6" style="--badge:#ff8c42">
+      <h4>Elko C22 (470 µF)</h4>
+      <p>Der <b>helle Streifen</b> auf dem Becher ist minus und kommt auf die <b>weiße Hälfte</b> im Aufdruck. Das lange Bein ist plus und geht ins Loch beim „+“.</p>
+      <div class="detail"><img src="img/detail-c22.jpg" alt="Aufdruck C22: weiße Hälfte ist minus, Plus-Zeichen markiert plus" loading="lazy"></div>
+    </li>
+    <li data-step="7" style="--badge:#4dd0e1">
+      <h4>Hohlbuchse J5</h4>
+      <p>Passt nur in eine Richtung. Ein Bein anlöten, prüfen, ob die Buchse gerade sitzt, dann die anderen mit reichlich Zinn – hier wird später gesteckt und gezogen.</p>
+    </li>
+    <li data-step="8" style="--badge:#f06292">
+      <h4>Sicherung F1 (PTC)</h4>
+      <p>Die Richtung ist egal. Nach dem Löten die Sicherung <b>flach umlegen</b>, Richtung „krankikom“-Schriftzug. Stehend wäre sie höher als die Füße des Herzens.</p>
+      <div class="detail"><img src="img/detail-f1.jpg" alt="F1 mit Pfeil: nach oben flach umlegen" loading="lazy"></div>
+    </li>
+    <li data-step="9" style="--badge:#aed581">
+      <h4>Buchsenleisten für den Pico</h4>
+      <p><b>Trick:</b> Beide Leisten auf das Pico-Board stecken, alles zusammen in die Platine setzen und so festlöten. Dann stimmt der Abstand garantiert. Danach das Board vorsichtig wieder abziehen.</p>
+      <p>Der Pico sitzt so, dass seine <b>USB-Buchse nach unten</b> zeigt – wie im Aufdruck.</p>
+      <div class="detail"><img src="img/detail-pico.jpg" alt="Aufdruck Pico mit Hinweis USB unten" loading="lazy"></div>
+    </li>
+  </ol>
+</section>
+
+<!-- ===================================================== -->
+<section class="chapter" id="vorderseite">
+  <span class="chapter-num">Kapitel 6</span>
+  <h2>Vorderseite: Taster und Kondensatoren</h2>
+  <figure><img src="img/plan-vorderseite.jpg" alt="Bestückungsplan Vorderseite: Taster und 20 Kondensatoren" loading="lazy"><figcaption>Bestückungsplan Vorderseite</figcaption></figure>
+  <p class="progress" data-progress="front"></p>
+  <ol class="steps" data-group="front">
+    <li data-step="1" style="--badge:#ff5a5f">
+      <h4>Taster SW1 und SW2</h4>
+      <p>Von vorne einstecken, bis sie einrasten, dann hinten löten. SW1 (links) wechselt später die Effekte, SW2 (rechts) die Helligkeit und Farbe.</p>
+    </li>
+    <li data-step="2" style="--badge:#7bd88f">
+      <h4>Die 20 Kondensatoren C1–C20</h4>
+      <p>Jeder sitzt direkt neben „seiner“ LED: C1 gehört zu D1, C2 zu D2 und so weiter (die Nummern stehen hinten). Die Richtung ist egal.</p>
+      <p><b>Tipp:</b> Alle auf einmal einstecken, Platine mit einem Buch abdecken, zusammen umdrehen, dann löten.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ===================================================== -->
+<section class="chapter" id="leds">
+  <span class="chapter-num">Kapitel 7</span>
+  <h2>Die LEDs: in Etappen löten und testen</h2>
+  <p class="intro">Die 20 LEDs bilden eine Kette: D1 gibt das Signal an D2 weiter, D2 an D3 und so weiter. Eine falsch herum eingesetzte oder schlecht gelötete LED lässt alle folgenden dunkel. Deshalb lötest du in Etappen und testest zwischendurch.</p>
+
+  <div class="grid-2">
+    <div>
+      <h3>Richtung</h3>
+      <ul>
+        <li>Jede LED hat am Rand eine <b>abgeflachte Seite</b>. Sie zeigt zur <b>schwarzen Markierung</b> im Gold.</li>
+        <li>Die LEDs stehen schräg auf dem Herz. Nicht am Nachbarn orientieren, sondern immer an der Markierung.</li>
+        <li>Die Beine sind unterschiedlich lang – vor dem Einstecken nicht kürzen.</li>
+        <li>Von hinten erkennst du die Richtung am <b>eckigen Pad</b>: Dort gehört das Bein an der Flachseite hin.</li>
+      </ul>
+    </div>
+    <figure><img src="img/detail-led.jpg" alt="LED-Position mit schwarzer Markierung für die Flachseite" loading="lazy"><figcaption>Die schwarze Kerbe im Gold markiert die Flachseite.</figcaption></figure>
+  </div>
+
+  <h3>So lötest du eine LED ein</h3>
+  <ol>
+    <li>LED einstecken, bis sie auf ihren Beinchen-Verdickungen sitzt (ca. 1–2 mm Luft zur Platine).</li>
+    <li>Umdrehen und <b>ein</b> Bein löten. Von vorne prüfen: gerade? Richtig herum? Falls nicht: Bein kurz erhitzen und korrigieren.</li>
+    <li>Die anderen drei Beine löten – kurz, maximal 3 Sekunden pro Bein.</li>
+    <li>Beinchen abknipsen.</li>
+  </ol>
+
+  <figure><img src="img/led-reihenfolge.jpg" alt="Reihenfolge der LEDs D1 bis D20 auf der Vorderseite, farbig nach Etappen" loading="lazy"><figcaption>Reihenfolge der LEDs von vorne gesehen, die Farben zeigen die Etappen.</figcaption></figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Etappe</th><th>LEDs</th><th>Danach testen</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>D1</td><td>Pico und Chip einsetzen (siehe <a href="#start">Inbetriebnahme</a>), USB an: D1 muss leuchten.</td></tr>
+        <tr><td>2</td><td>D2–D5</td><td>5 LEDs leuchten</td></tr>
+        <tr><td>3</td><td>D6–D10</td><td>10 LEDs leuchten</td></tr>
+        <tr><td>4</td><td>D11–D15</td><td>15 LEDs leuchten</td></tr>
+        <tr><td>5</td><td>D16–D20</td><td>alle 20 leuchten 🎉</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <strong>Wichtig</strong>
+    <p>Zum Löten immer das USB-Kabel abziehen. Nur zum Testen einstecken.</p>
+  </div>
+  <div class="callout tip">
+    <strong>Ab einer LED bleibt alles dunkel?</strong>
+    <p>Der Fehler liegt fast immer an der <b>letzten leuchtenden</b> oder der <b>ersten dunklen</b> LED. Lötstellen nachheizen und die Richtung prüfen.</p>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<section class="chapter" id="start">
+  <span class="chapter-num">Kapitel 8</span>
+  <h2>Chip, Pico und Inbetriebnahme</h2>
+  <p class="intro">Die Pico-Boards sind beim Event schon mit der Software bespielt. Du musst nur noch stecken.</p>
+  <ol class="steps" data-group="start">
+    <li data-step="1">
+      <h4>Chip 74HCT125 in den Sockel U2</h4>
+      <p>Die Beinchen stehen ab Werk etwas zu weit auseinander: Chip seitlich auf den Tisch legen und beide Reihen vorsichtig leicht nach innen drücken. <b>Kerbe am Chip zur Kerbe am Sockel.</b> Gleichmäßig eindrücken – kein Bein darf umknicken.</p>
+    </li>
+    <li data-step="2">
+      <h4>Pico-Board aufstecken</h4>
+      <p>USB-Buchse nach unten, wie im Aufdruck. Alle Stifte müssen in der Leiste stecken, keiner daneben.</p>
+    </li>
+    <li data-step="3">
+      <h4>Strom an</h4>
+      <p>Schalter SW3 auf <b>USB</b>, USB-Kabel an ein Netzteil oder einen Laptop. Die LEDs starten mit dem Regenbogen.</p>
+    </li>
+    <li data-step="4">
+      <h4>Füße anschrauben</h4>
+      <p>Zum Schluss die vier Abstandsbolzen hinten anschrauben. Sie sind die Füße und schützen die Lötstellen.</p>
+    </li>
+  </ol>
+
+  <h3>Stromversorgung</h3>
+  <ul>
+    <li><b>USB:</b> Das Herz läuft mit gedrosselter Helligkeit, damit jeder USB-Anschluss reicht.</li>
+    <li><b>Netzteil:</b> Mit einem 5-V-Netzteil (Hohlstecker 5,5/2,1 mm, Plus innen, mindestens 2 A) an J5 und SW3 auf <b>DC</b> wird es heller.</li>
+  </ul>
+  <div class="callout warn">
+    <strong>Nur 5 Volt!</strong>
+    <p>Kein 9-V- oder 12-V-Netzteil verwenden – das zerstört den Pico und die LEDs.</p>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<section class="chapter" id="bedienung">
+  <span class="chapter-num">Kapitel 9</span>
+  <h2>Bedienung</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Taste</th><th>Kurz drücken</th><th>Gedrückt halten (ca. 1 s)</th></tr></thead>
+      <tbody>
+        <tr><td><b>SW1</b> (links)</td><td>nächster Effekt</td><td>Show-Modus an/aus: Die Effekte wechseln alle 20 Sekunden von selbst.</td></tr>
+        <tr><td><b>SW2</b> (rechts)</td><td>Helligkeit, 4 Stufen</td><td>Farbe dreht sich, solange du hältst. Loslassen = Farbe bleibt. Ein kurzer Piep heißt: Originalfarbe.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Das Herz merkt sich Effekt, Farbe, Helligkeit und Show-Modus und startet nach dem Ausschalten genau so wieder.</p>
+  <h3>Die 14 Effekte</h3>
+  <ul class="effects">
+    <li>Regenbogen</li><li>Welle</li><li>Komet</li><li>Funkeln</li><li>Herzschlag</li><li>Kerzen</li><li>Schnee</li>
+    <li>Feuer</li><li>Radar</li><li>Lichterkette</li><li>Polarlicht</li><li>Konfetti</li><li>Krankikom</li><li>Mikrofon*</li>
+  </ul>
+  <p><small>* reagiert auf Geräusche, nur mit eingebautem Mikrofon-Modul.</small></p>
+</section>
+
+<!-- ===================================================== -->
+<section class="chapter" id="extras">
+  <span class="chapter-num">Kapitel 10</span>
+  <h2>Optionale Extras</h2>
+  <p class="intro">Nur wenn sie in deiner Tüte sind. Alle Module werden gesteckt, nicht direkt gelötet – du lötest nur die passenden Buchsenleisten ein.</p>
+  <figure><img src="img/plan-extras-rueckseite.jpg" alt="Positionen der optionalen Extras auf der Rückseite" loading="lazy"><figcaption>Extras auf der Rückseite (A–E)</figcaption></figure>
+  <div class="extras">
+    <article><h4><span class="tag">vorne</span>Display (J1)</h4><p>0,96"-OLED mit 4 Pins. Buchsenleiste vorne in J1 einlöten. Die Pin-Namen auf dem Display (GND, VCC, SCL, SDA) müssen zum Aufdruck passen. Das Display zeigt Effekt, Helligkeit und Stromquelle an.</p></article>
+    <article><h4><span class="tag">A</span>Mikrofon (J2)</h4><p>3-polige Buchsenleiste. Das Modul zeigt nach dem Aufstecken nach oben Richtung Erweiterungsleiste. OUT, GND und 3V3 stehen im Aufdruck. Damit funktioniert der Effekt „Mikrofon“.</p></article>
+    <article><h4><span class="tag">B</span>Verstärker (J3)</h4><p>7-polige Buchsenleiste für ein MAX98357A-Modul, die Pin-Namen stehen daneben. Der kleine Lautsprecher wird an die Schraubklemme oder die Lötpunkte des Moduls angeschlossen.</p></article>
+    <article><h4><span class="tag">C</span>Piezo (BZ1)</h4><p>Kleiner Piepser für Tastentöne. Das Bein mit „+“ ins Loch mit „+“. Es passen Piezos mit 5 oder 7,6 mm Beinabstand.</p></article>
+    <article><h4><span class="tag">D</span>LED OUT (J4)</h4><p>Hier kann eine weitere LED-Kette angeschlossen werden (5V, Daten, GND).</p></article>
+    <article><h4><span class="tag">E</span>Erweiterung (J6)</h4><p>10 Pins für eigene Experimente: 5V, 3V3, GND und die freien Pins GP1, GP2, GP3, GP6, GP7, GP27, GP28.</p></article>
+    <article><h4><span class="tag">oben</span>Drahtösen (OE1, OE2)</h4><p>Zwei Lötpunkte oben am Herz. Ein Stück Draht als Öse einlöten – schon kann das Herz an die Wand oder den Baum.</p></article>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<section class="chapter" id="hilfe">
+  <span class="chapter-num">Kapitel 11</span>
+  <h2>Wenn etwas nicht geht</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Was passiert</th><th>Wahrscheinliche Ursache</th></tr></thead>
+      <tbody>
+        <tr><td>Gar nichts leuchtet</td><td>USB-Kabel kann nur laden, SW3 auf der falschen Seite, Pico falsch herum gesteckt</td></tr>
+        <tr><td>Pico läuft, aber keine LED leuchtet</td><td>Chip 74HCT125 falsch herum oder ein Bein umgeknickt, R1 nicht gelötet, D1 falsch herum</td></tr>
+        <tr><td>LEDs leuchten bis zu einer Stelle, dann dunkel</td><td>Lötstelle oder Richtung an der ersten dunklen LED oder an ihrem Vorgänger</td></tr>
+        <tr><td>Eine LED flackert oder hat die falsche Farbe</td><td>Kalte Lötstelle an dieser LED – nachheizen</td></tr>
+        <tr><td>Mit Netzteil dunkel, mit USB ok</td><td>D21 falsch herum, F1 nicht gelötet, SW3 steht noch auf USB</td></tr>
+        <tr><td>Chip oder Pico wird heiß</td><td><b>Sofort Strom ab.</b> Kurzschluss durch eine Zinnbrücke suchen</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Und wenn gar nichts hilft: Frag uns! Beim Weihnachtslöten hat noch niemand ein Herz ohne Licht nach Hause getragen.</p>
+</section>
+
+<!-- ===================================================== -->
+<section class="chapter" id="weiter">
+  <span class="chapter-num">Kapitel 12</span>
+  <h2>Weiter basteln</h2>
+  <p>Dein Herz ist ein kleiner Computer: ein Raspberry Pi Pico, programmiert in MicroPython. Die komplette Software, die Platinendaten und Beispiele zum Weitermachen findest du auf GitHub – zum Selber-Programmieren oder zum Tüfteln mit deinem KI-Assistenten.</p>
+  <ul>
+    <li>Eigene Lichteffekte schreiben</li>
+    <li>Das Herz übers WLAN per Browser steuern (mit Pico W)</li>
+    <li>Einbindung in Home Assistant per MQTT</li>
+    <li>Eigene Sensoren und Erweiterungen an J6 anschließen</li>
+  </ul>
+  <!-- TODO: echten Link zum Repository eintragen -->
+  <p><a href="#" id="github-link"><b>→ Zum GitHub-Repository</b></a> <small>(Link folgt)</small></p>
+</section>
+
+</main>
+
+<footer>
+  <p>handmade with <span class="heart">❤</span> by krankikom · Weihnachtslöten 2026 mit Onkel Jan</p>
+  <p><button class="btn-reset" type="button" id="reset">Abhaken zurücksetzen</button></p>
+</footer>
+
+<script>
+/* Fortschritt zum Abhaken – wird nur lokal im eigenen Browser gespeichert. */
+(function () {
+  var KEY = 'wl2026-steps';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function updateProgress() {
+    document.querySelectorAll('[data-progress]').forEach(function (p) {
+      var g = p.getAttribute('data-progress');
+      var items = document.querySelectorAll('ol.steps[data-group="' + g + '"] > li');
+      var done = 0; items.forEach(function (li) { if (li.classList.contains('done')) done++; });
+      p.textContent = done + ' von ' + items.length + ' Schritten erledigt';
+    });
+  }
+  document.querySelectorAll('ol.steps').forEach(function (ol) {
+    var g = ol.getAttribute('data-group');
+    ol.querySelectorAll(':scope > li').forEach(function (li) {
+      var id = g + '-' + li.getAttribute('data-step');
+      var label = document.createElement('label'); label.className = 'check';
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!state[id];
+      label.appendChild(cb); label.appendChild(document.createTextNode('erledigt'));
+      li.appendChild(label);
+      if (cb.checked) li.classList.add('done');
+      cb.addEventListener('change', function () {
+        state[id] = cb.checked; li.classList.toggle('done', cb.checked); save(); updateProgress();
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function () {
+    state = {}; save();
+    document.querySelectorAll('ol.steps input[type=checkbox]').forEach(function (cb) { cb.checked = false; cb.closest('li').classList.remove('done'); });
+    updateProgress();
+  });
+  updateProgress();
+  /* Bilder antippen = in voller Größe öffnen */
+  document.querySelectorAll('main figure img, .detail img').forEach(function (img) {
+    var a = document.createElement('a'); a.href = img.getAttribute('src'); a.target = '_blank'; a.rel = 'noopener';
+    img.parentNode.insertBefore(a, img); a.appendChild(img);
+  });
+})();
+</script>
+</body>
+</html>

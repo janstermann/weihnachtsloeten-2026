@@ -1,0 +1,4 @@
+Reichelt-Bestellung Serie Rev 1.1
+PTC FRU16030F;55   FUZETEC FRU160-30F, PTC 1,6 A / 30 V, radial RM 5,1 mm  -> F1
+https://www.reichelt.de/de/de/shop/produkt/ptc-sicherung_radial_30v_1_6a_rueckstellend-279298
+Hinweis: flach umlegen (Bauhöhe 15,2 mm > Bolzen 12 mm)

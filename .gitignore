@@ -1,0 +1,16 @@
+# Zugangsdaten (WLAN, MQTT) – niemals committen
+firmware/secrets.py
+secrets.py
+
+# KiCad
+*.lck
+*-backups/
+fp-info-cache
+*.kicad_prl
+_autosave-*
+*.bak
+
+# macOS / Python
+.DS_Store
+__pycache__/
+*.pyc
