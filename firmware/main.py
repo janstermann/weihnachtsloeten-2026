@@ -1,4 +1,5 @@
 # Weihnachtsloeten 2026 - Firmware (MicroPython, RP2350 / Pico 2)
+# Pinbelegung und Hardware-Revision: siehe config.py
 # Pinbelegung wie Platine: LED GP0 | SDA GP4 / SCL GP5 | SW1 GP15 / SW2 GP14
 # Buzzer GP16 | PWR_DET GP22 | MIC GP26 | I2S GP18/19/20
 #
@@ -10,36 +11,36 @@
 import machine, neopixel, time, math, random
 from machine import Pin, I2C, PWM, ADC, I2S
 from array import array
+try:
+    from config import *        # Pins, Hardware-Revision, Grenzwerte
+except ImportError:
+    print("config.py fehlt! Bitte config.py mit auf den Pico kopieren.")
+    raise
+print("Herz Rev", HW_REV)
 
-N = 20
-np_ = neopixel.NeoPixel(Pin(0), N)
-btn1 = Pin(15, Pin.IN, Pin.PULL_UP)
-btn2 = Pin(14, Pin.IN, Pin.PULL_UP)
-pwr_det = Pin(22, Pin.IN, Pin.PULL_UP)
-# Rev 1.0: SW3-Pol B ist verdreht verdrahtet -> GP22 LOW = USB, HIGH = Netzteil
-# (Rev 1.1 korrigiert die Platine; dann USB_IS_LOW = False setzen)
-USB_IS_LOW = True
-def on_usb():
+np_ = neopixel.NeoPixel(Pin(LED_PIN), N)
+btn1 = Pin(BTN1_PIN, Pin.IN, Pin.PULL_UP)
+btn2 = Pin(BTN2_PIN, Pin.IN, Pin.PULL_UP)
+pwr_det = Pin(PWR_DET_PIN, Pin.IN, Pin.PULL_UP)
+def on_usb():                   # USB_IS_LOW haengt von der Platinen-Revision ab (config.py)
     return (pwr_det.value() == 0) == USB_IS_LOW
-buzzer = PWM(Pin(16)); buzzer.duty_u16(0)
-mic = ADC(26)
-MIC_GATE = 1500                 # Grundrauschen, das ignoriert wird
-MIC_FULL = 28000                # Pegel fuer "alle LEDs an" (groesser = unempfindlicher)
+buzzer = PWM(Pin(BUZZER_PIN)); buzzer.duty_u16(0)
+mic = ADC(MIC_PIN)
 
 # ---------- Lautsprecher (MAX98357A an J3: BCLK GP18, LRC GP19, DIN GP20) ----------
 RATE = 22050
-VOLUME = 0.3                    # 0..1, der Verstaerker ist sehr laut
 # I2S laeuft nur waehrend ein Ton spielt. Dauerhaft an wuerde es knacken/kraechzen,
 # weil Flash-Speichern und LED-Ausgabe kurz die Interrupts sperren und der
 # Audio-Puffer dann leerlaeuft. Ohne Takt schaltet sich der MAX98357A selbst stumm.
 audio = None
-for _p in (18, 19, 20):
+I2S_PINS = (I2S_BCLK_PIN, I2S_LRC_PIN, I2S_DIN_PIN)
+for _p in I2S_PINS:
     Pin(_p, Pin.OUT, value=0)
 def audio_on():
     global audio
     if audio: return True
     try:
-        audio = I2S(0, sck=Pin(18), ws=Pin(19), sd=Pin(20), mode=I2S.TX,
+        audio = I2S(0, sck=Pin(I2S_BCLK_PIN), ws=Pin(I2S_LRC_PIN), sd=Pin(I2S_DIN_PIN), mode=I2S.TX,
                     bits=16, format=I2S.STEREO, rate=RATE, ibuf=8000)
     except Exception as e:      # Lautsprecher-Modul ist optional
         print("Lautsprecher:", e)
@@ -53,7 +54,7 @@ def audio_off():
         time.sleep_ms(250)                        # Puffer leer spielen lassen
         audio.deinit()
         audio = None
-    for p in (18, 19, 20):      # Takt- und Datenleitungen fest auf LOW, nicht offen lassen
+    for p in I2S_PINS:          # Takt- und Datenleitungen fest auf LOW, nicht offen lassen
         Pin(p, Pin.OUT, value=0)
 
 def play(freq, ms):
@@ -84,9 +85,8 @@ def jingle():
 
 try:
     import ssd1306
-    # Bild um 180 Grad drehen, falls die Schrift auf dem Kopf steht
-    OLED_FLIP = True
-    oled = ssd1306.SSD1306_I2C(128, 32, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000), flip=OLED_FLIP)
+    i2c = I2C(0, sda=Pin(I2C_SDA_PIN), scl=Pin(I2C_SCL_PIN), freq=400000)
+    oled = ssd1306.SSD1306_I2C(OLED_W, OLED_H, i2c, addr=OLED_ADDR, flip=OLED_FLIP)
 except Exception as e:          # Display ist optional
     print("Display:", e)
     oled = None
@@ -238,8 +238,6 @@ EFFECTS = [("Regenbogen", fx_regenbogen), ("Welle", fx_welle), ("Komet", fx_kome
            ("Konfetti", fx_konfetti), ("Krankikom", fx_krankikom), ("Mikrofon", fx_mikrofon)]
 
 # ---------- Helligkeit, Anzeige, Bedienung ----------
-LEVELS = (0.08, 0.2, 0.45, 1.0)
-USB_LIMIT = 0.35                # max. Anteil im USB-Betrieb (~450 mA)
 mode, auto = 0, False
 hues = [0] * len(EFFECTS)       # Farbverschiebung pro Effekt in Grad (0 = Original)
 level = 2 if on_usb() else 3    # Start: USB Stufe 3/4, Netzteil volle Helligkeit

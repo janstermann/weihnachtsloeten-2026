@@ -15,7 +15,8 @@ Zielgruppe der Doku: Bastler*innen ohne Embedded-Erfahrung. Sprache der Doku und
 
 ```
 firmware/        MicroPython-Firmware (läuft auf dem Pico)
-  main.py        aktuelle Kit-Firmware (Stand Prototyp Rev 1.0, siehe „Offene Aufgaben“)
+  main.py        Kit-Firmware (Effekte, Bedienung, Hauptschleife)
+  config.py      HW_REV ("1.1" Kit / "1.0" Prototyp), Pins, Grenzwerte – revisionsabhängige Werte werden dort abgeleitet
   ssd1306.py     minimaler OLED-Treiber (mit flip-Option)
   wokwi/         Simulation (wokwi.com) – Stand Rev 1.0
 hardware/        KiCad 10 Projekt Rev 1.1 (Schaltplan, Layout, eigene Footprints), Fertigungsdaten, Einkaufslisten
@@ -63,11 +64,12 @@ Mit Netzteil volle Helligkeit (20 LEDs × max. 60 mA ≈ 1,2 A).
 - [ ] `USB_IS_LOW`: Rev 1.0 hatte SW3 falsch verdrahtet (`USB_IS_LOW = True`). In Rev 1.1 ist das korrigiert → `USB_IS_LOW = False`.
       **Am echten Rev-1.1-Board prüfen** (Schalter auf USB/DC, `pwr_det.value()` ausgeben).
 - [ ] OLED ist jetzt **128×64** (0,96", SSD1315, kompatibel zu SSD1306) statt 128×32 → `SSD1306_I2C(128, 64, …)`, `status()`-Layout nutzen.
-- [ ] Hardware-Revision als Konstante (`HW_REV = "1.1"`) in eine `config.py`, damit Rev 1.0 (Prototypen) weiter funktioniert.
+- [x] Hardware-Revision als Konstante (`HW_REV = "1.1"`) in eine `config.py`, damit Rev 1.0 (Prototypen) weiter funktioniert.
+      `USB_IS_LOW` und `OLED_H` hängen davon ab (Tabelle `_REVS`).
 - [ ] Skript zum **Massen-Flashen** der Picos fürs Event (MicroPython-UF2 + Dateien per `mpremote`), Anleitung in `firmware/README.md`.
 
 ### 2. Struktur fürs Basteln
-- [ ] `main.py` aufteilen: `config.py` (Pins, Grenzen), `hw.py` (Init, optionale Module), `effects.py` (Registry), `audio.py`, `ui.py`, `main.py` (Loop).
+- [ ] `main.py` aufteilen: `config.py` (Pins, Grenzen – erledigt), `hw.py` (Init, optionale Module), `effects.py` (Registry), `audio.py`, `ui.py`, `main.py` (Loop).
 - [ ] **Eigene Effekte ohne Kernel-Änderung:** z. B. `effects_user.py` oder Ordner `effects/`, der automatisch geladen wird. Eine Effekt-Funktion bekommt `t`
       (und Geometrie) und liefert 20 RGB-Tupel – diese Schnittstelle beibehalten.
 - [ ] Doku „Deinen ersten Effekt schreiben“ (Schritt für Schritt mit Thonny und mit `mpremote`).
