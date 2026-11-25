@@ -17,9 +17,11 @@ Zielgruppe der Doku: Bastler*innen ohne Embedded-Erfahrung. Sprache der Doku und
 firmware/        MicroPython-Firmware (läuft auf dem Pico)
   main.py        Kit-Firmware (Effekte, Bedienung, Hauptschleife)
   config.py      HW_REV ("1.1" Kit / "1.0" Prototyp), Pins, Grenzwerte – revisionsabhängige Werte werden dort abgeleitet
-  ssd1306.py     minimaler OLED-Treiber (mit flip-Option)
+  ssd1306.py     minimaler OLED-Treiber (mit flip-Option, show_part für Teil-Updates)
+  logo.py        krankikom-Logo als Bitmap (generiert von tools/logo_aus_kicad.py, nicht von Hand ändern)
   wokwi/         Simulation (wokwi.com) – Stand Rev 1.0
 hardware/        KiCad 10 Projekt Rev 1.1 (Schaltplan, Layout, eigene Footprints), Fertigungsdaten, Einkaufslisten
+tools/           Hilfsskripte für den Computer (nicht auf den Pico), z. B. Logo aus KiCad erzeugen
 docs/            Aufbauanleitung als statische Website (index.html) – kann per GitHub Pages veröffentlicht werden
 ```
 
@@ -55,6 +57,7 @@ Mit Netzteil volle Helligkeit (20 LEDs × max. 60 mA ≈ 1,2 A).
 - **Audio/I2S:** I2S läuft nur während ein Ton spielt (`audio_on`/`audio_off`). Dauerhaft aktives I2S knackt, weil Flash-Zugriffe und
   `np.write()` den Puffer leerlaufen lassen. Pins 18–20 im Ruhezustand fest auf LOW. `VOLUME` klein halten (der Verstärker ist laut).
 - **OLED:** sitzt auf der Platine „kopfüber“ → `OLED_FLIP = True`. Treiber unterstützt 128×32 und 128×64 (`0xDA` wird passend gesetzt).
+  Ein volles `oled.show()` dauert ~23 ms (1 KB über I2C) – nie in jedem Frame, laufende Animationen nur per `show_part()`.
 - Mikrofon: `MIC_GATE` (Rauschschwelle) und `MIC_FULL` (Vollausschlag) sind empirisch eingestellt.
 - Alle Extras sind optional – die Firmware muss ohne Display, Mikro, Verstärker und ohne WLAN-Chip (Pico 2 ohne W) fehlerfrei laufen.
 
@@ -63,7 +66,8 @@ Mit Netzteil volle Helligkeit (20 LEDs × max. 60 mA ≈ 1,2 A).
 ### 1. Rev 1.1 anpassen (vor dem Event, muss auf allen 50 Picos laufen)
 - [ ] `USB_IS_LOW`: Rev 1.0 hatte SW3 falsch verdrahtet (`USB_IS_LOW = True`). In Rev 1.1 ist das korrigiert → `USB_IS_LOW = False`.
       **Am echten Rev-1.1-Board prüfen** (Schalter auf USB/DC, `pwr_det.value()` ausgeben).
-- [ ] OLED ist jetzt **128×64** (0,96", SSD1315, kompatibel zu SSD1306) statt 128×32 → `SSD1306_I2C(128, 64, …)`, `status()`-Layout nutzen.
+- [ ] OLED ist jetzt **128×64** (0,96", SSD1315, kompatibel zu SSD1306) statt 128×32. Layout fertig (Logo + Herz, Status 3 s,
+      nur in Simulation getestet) → **am echten Display prüfen** (Flip, Kontrast, Lesbarkeit).
 - [x] Hardware-Revision als Konstante (`HW_REV = "1.1"`) in eine `config.py`, damit Rev 1.0 (Prototypen) weiter funktioniert.
       `USB_IS_LOW` und `OLED_H` hängen davon ab (Tabelle `_REVS`).
 - [ ] Skript zum **Massen-Flashen** der Picos fürs Event (MicroPython-UF2 + Dateien per `mpremote`), Anleitung in `firmware/README.md`.

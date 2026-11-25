@@ -8,7 +8,7 @@
 # SW2 kurz  = Helligkeit (4 Stufen)
 # SW2 lang  = Farbe drehen, solange gehalten (jeder Effekt merkt sich seine Farbe,
 #             kurzer Piep = Originalfarbe erreicht)
-import machine, neopixel, time, math, random
+import machine, neopixel, time, math, random, framebuf
 from machine import Pin, I2C, PWM, ADC, I2S
 from array import array
 try:
@@ -294,13 +294,91 @@ def show(cols):
         np_[i] = (clamp(r*b), clamp(g*b), clamp(bl*b))
     np_.write()
 
-def status():
+# ---------- Display: kurz den Status zeigen, sonst Logo und schlagendes Herz ----------
+STATUS_MS = 3000                # so lange bleibt der Text nach einer Aenderung stehen
+BIG = OLED_H >= 64              # 128x64: mehr Platz fuer Status und Herz
+# Viele 0,96"-Displays sind zweifarbig: 16 Pixelzeilen gelb, der Rest blau. Weil das Display
+# kopfueber sitzt, liegt der gelbe Streifen bei uns unten (y 48..63). Das Layout haelt sich
+# an diese Grenze, auf einfarbigen Displays sieht es genauso aus.
+YELLOW_Y = 48
+
+def bitmap(rows):               # kleines Bild aus Text-Zeilen ("#" = Pixel an)
+    fb = framebuf.FrameBuffer(bytearray(2 * len(rows)), 16, len(rows), framebuf.MONO_HLSB)
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c == "#": fb.pixel(x, y, 1)
+    return fb
+
+HEART_BIG = bitmap(("..###.....###..", ".#####...#####.", "###############",
+                    "###############", "###############", "###############",
+                    ".#############.", "..###########..", "...#########...",
+                    "....#######....", ".....#####.....", "......###......",
+                    ".......#......."))
+HEART_SMALL = bitmap(("", "", "...###...###...", "..###########..", "..###########..",
+                      "..###########..", "...#########...", "....#######....",
+                      ".....#####.....", "......###......", ".......#......."))
+HX, HY = (OLED_W - 16) // 2, YELLOW_Y  # Herz im gelben Streifen (HY durch 8 teilbar -> schnelles Senden)
+try:
+    import logo                 # krankikom-Logo, erzeugt mit tools/logo_aus_kicad.py
+    LOGO = framebuf.FrameBuffer(bytearray(logo.DATA), logo.W, logo.H, framebuf.MONO_HLSB)
+    LOGO_W, LOGO_H = logo.W, logo.H
+except Exception as e:          # ohne logo.py steht dort einfach Text
+    print("Logo:", e)
+    LOGO = None
+text_until = None               # bis wann der Status-Text stehen bleibt (None = Logo wird gezeigt)
+heart_big = None                # welches Herz gerade zu sehen ist
+
+def status():                   # nach jeder Aenderung aufrufen
+    global text_until
     if not oled: return
     oled.fill(0)
-    oled.text(EFFECTS[mode][0] + (" (Show)" if auto else ""), 0, 0)
-    oled.text("Hell: " + "#"*(level+1) + ("  Farbe %d" % hues[mode] if hues[mode] else ""), 0, 12)
-    oled.text("USB (begrenzt)" if on_usb() else "Netzteil", 0, 24)
+    name = EFFECTS[mode][0]
+    if BIG:
+        oled.fill_rect(0, 0, OLED_W, 11, 1)                 # Kopfzeile hell, Effektname dunkel
+        oled.text(name, (OLED_W - 8 * len(name)) // 2, 2, 0)
+        oled.text("Nr %d/%d" % (mode + 1, len(EFFECTS)) + ("  Show" if auto else ""), 0, 16)
+        oled.text("Hell", 0, 28)
+        for i in range(len(LEVELS)):                        # ein Kaestchen pro Helligkeitsstufe
+            x = 48 + i * 20
+            oled.rect(x, 27, 16, 9, 1)
+            if i <= level: oled.fill_rect(x + 2, 29, 12, 5, 1)
+        oled.text("Farbe " + ("+%d" % hues[mode] if hues[mode] else "original"), 0, 40)
+        src_txt = "USB (begrenzt)" if on_usb() else "Netzteil"     # im gelben Streifen
+        oled.text(src_txt, (OLED_W - 8 * len(src_txt)) // 2, YELLOW_Y + 4)
+    else:                       # 128x32: drei Zeilen
+        oled.text(name + (" (Show)" if auto else ""), 0, 0)
+        oled.text("Hell: " + "#"*(level+1) + ("  Farbe %d" % hues[mode] if hues[mode] else ""), 0, 12)
+        oled.text("USB (begrenzt)" if on_usb() else "Netzteil", 0, 24)
     oled.show()
+    text_until = time.ticks_add(time.ticks_ms(), STATUS_MS)
+
+def logo_screen():
+    global heart_big
+    oled.fill(0)
+    if LOGO:
+        y = (YELLOW_Y - LOGO_H) // 2 if BIG else (OLED_H - LOGO_H) // 2   # mittig im blauen Teil
+        oled.blit(LOGO, (OLED_W - LOGO_W) // 2, y)
+    else:
+        oled.text("krankikom", 28, 12)
+    oled.show()
+    heart_big = None
+
+def display_tick():             # einmal pro Frame aufrufen
+    global text_until, heart_big
+    if not oled: return
+    now = time.ticks_ms()
+    if text_until is not None:
+        if time.ticks_diff(now, text_until) < 0: return     # Status-Text steht noch
+        text_until = None
+        logo_screen()
+    if not BIG: return
+    p = now % 1200              # Herzschlag "ba-bumm" etwa alle 1,2 s
+    big = p < 120 or 240 <= p < 360
+    if big != heart_big:        # nur bei Aenderung senden, und nur den Herz-Ausschnitt
+        heart_big = big
+        oled.fill_rect(HX, HY, 16, 16, 0)
+        oled.blit(HEART_BIG if big else HEART_SMALL, HX, HY + 1)
+        oled.show_part(HX, HX + 15, HY, HY + 15)
 
 def next_mode(store=True):
     global mode, buf
@@ -352,7 +430,8 @@ def buttons():
         press2 = None
 
 load()
-status(); beep(1000, 80)
+if oled: logo_screen()
+beep(1000, 80)
 try:
     jingle()                    # Lautsprecher-Test beim Start
 except Exception as e:
@@ -365,5 +444,6 @@ while True:
     if auto and time.ticks_diff(time.ticks_ms(), switched) > 20000:
         next_mode(False); switched = time.ticks_ms()
     show(EFFECTS[mode][1](t))
+    display_tick()
     t += 1
     time.sleep_ms(20)

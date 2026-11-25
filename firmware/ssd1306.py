@@ -16,3 +16,10 @@ class SSD1306_I2C(framebuf.FrameBuffer):
     def show(self):
         for c in (0x21, 0, self.w - 1, 0x22, 0, self.pages - 1): self.cmd(c)
         self.i2c.writeto(self.addr, b"\x40" + self.buf)
+    def show_part(self, x0, x1, y0, y1):    # nur einen Ausschnitt senden (viel schneller als show)
+        p0, p1 = y0 // 8, y1 // 8           # das Display arbeitet in "Pages" zu 8 Pixelzeilen
+        for c in (0x21, x0, x1, 0x22, p0, p1): self.cmd(c)
+        d = bytearray(b"\x40")
+        for p in range(p0, p1 + 1):
+            d += self.buf[p * self.w + x0 : p * self.w + x1 + 1]
+        self.i2c.writeto(self.addr, d)

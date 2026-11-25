@@ -19,7 +19,7 @@ und MicroPython-Firmware mit 14 Lichteffekten.
    (oder Pico 2) von micropython.org auf das Laufwerk ziehen.
 2. Mit [Thonny](https://thonny.org) oder `mpremote` die Dateien aus `firmware/` auf den Pico kopieren:
    ```
-   mpremote cp firmware/main.py firmware/config.py firmware/ssd1306.py :
+   mpremote cp firmware/main.py firmware/config.py firmware/ssd1306.py firmware/logo.py :
    mpremote reset
    ```
 

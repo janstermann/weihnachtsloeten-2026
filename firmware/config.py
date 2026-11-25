@@ -35,7 +35,7 @@ I2S_BCLK_PIN, I2S_LRC_PIN, I2S_DIN_PIN = 18, 19, 20   # Verstaerker MAX98357A an
 
 # ---------- Display (optional) ----------
 OLED_W = 128
-OLED_H = _rev["oled_h"]
+OLED_H = _rev["oled_h"]         # anderes Display? Hier fest 32 oder 64 eintragen
 OLED_ADDR = 0x3C
 OLED_FLIP = True                # Display sitzt kopfueber auf der Platine -> Bild um 180 Grad drehen
 
