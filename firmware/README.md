@@ -36,3 +36,42 @@ Die Wokwi-Simulation entspricht Rev 1.0, dort also `HW_REV = "1.0"` setzen und `
 
 **Noch offen:** Die Rev-1.1-Werte sind aus dem Schaltplan abgeleitet und noch nicht am echten Board geprüft.
 Siehe Aufgabenliste in `../CLAUDE.md`.
+
+## Viele Picos auf einmal bespielen (fürs Event)
+
+Das Skript `tools/flash_picos.py` macht alles in einem Rutsch: MicroPython aufspielen (falls nötig), die vier Dateien
+kopieren, per Prüfsumme kontrollieren, neu starten. Danach einfach den nächsten Pico einstecken.
+
+**Vorbereitung (einmal, mit Internet):**
+
+```
+pip install mpremote
+python3 tools/flash_picos.py --board pico2w      # lädt MicroPython vorab in tools/.cache/, dann Strg+C
+```
+
+**Picos nach Typ sortieren.** Pico 2 und Pico 2 W brauchen unterschiedliches MicroPython, und das Skript kann sie nicht
+sicher auseinanderhalten. Der **Pico 2 W** hat einen silbernen Blechdeckel (Funkchip) und „Pico 2 W“ aufgedruckt.
+Pro Stapel ein Durchgang:
+
+```
+python3 tools/flash_picos.py --board pico2w      # alle Pico 2 W
+python3 tools/flash_picos.py --board pico2       # alle Pico 2 ohne W
+```
+
+Bei `--board pico2w` prüft das Skript, ob der Funkchip antwortet, und meldet einen Fehler, wenn ein Pico ohne W dazwischen war.
+
+**Ablauf pro Pico:** einstecken → warten bis „FERTIG“ → abziehen. Neue Picos erscheinen von selbst als Laufwerk „RP2350“,
+BOOTSEL drücken ist nicht nötig. Ein Pico braucht etwa 20–40 Sekunden.
+
+| Option | Wirkung |
+|---|---|
+| `--rev 1.0` | `HW_REV` für Prototypen (Standard `1.1`) |
+| `--oled-h 64` | Display-Höhe fest eintragen |
+| `--clean` | vorher alle Dateien löschen, auch gespeicherte Einstellungen |
+| `--no-update` | vorhandenes MicroPython nie ersetzen |
+| `--once` | nur einen Pico, dann Ende |
+
+Jeder Pico landet mit seiner ID und seinem Namen (`herz-XXXX`, die letzten 4 Stellen der ID) in `tools/flash-log.csv`.
+Der Name ist später für WLAN gedacht.
+
+**Hinweis:** Ein Wechsel zwischen `pico2` und `pico2w` legt das Dateisystem auf dem Pico neu an. Gespeicherte Einstellungen sind dann weg.

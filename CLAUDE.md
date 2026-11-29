@@ -70,7 +70,9 @@ Mit Netzteil volle Helligkeit (20 LEDs × max. 60 mA ≈ 1,2 A).
       nur in Simulation getestet) → **am echten Display prüfen** (Flip, Kontrast, Lesbarkeit).
 - [x] Hardware-Revision als Konstante (`HW_REV = "1.1"`) in eine `config.py`, damit Rev 1.0 (Prototypen) weiter funktioniert.
       `USB_IS_LOW` und `OLED_H` hängen davon ab (Tabelle `_REVS`).
-- [ ] Skript zum **Massen-Flashen** der Picos fürs Event (MicroPython-UF2 + Dateien per `mpremote`), Anleitung in `firmware/README.md`.
+- [x] Skript zum **Massen-Flashen** der Picos fürs Event: `tools/flash_picos.py` (MicroPython v1.29.0 fest, Dateien per `mpremote`,
+      SHA-256-Prüfung, WLAN-Check bei `--board pico2w`, Protokoll `tools/flash-log.csv`). Anleitung in `firmware/README.md`.
+      Pico 2 vs. 2 W ist per Software nicht unterscheidbar → vorher nach Typ sortieren. Build-Wechsel formatiert das Dateisystem.
 
 ### 2. Struktur fürs Basteln
 - [ ] `main.py` aufteilen: `config.py` (Pins, Grenzen – erledigt), `hw.py` (Init, optionale Module), `effects.py` (Registry), `audio.py`, `ui.py`, `main.py` (Loop).
