@@ -10,10 +10,10 @@ Hochladen
   Den ganzen Ordner auf den Webserver kopieren, fertig. Kein PHP, keine Datenbank,
   keine externen Schriften oder Skripte (DSGVO-freundlich, funktioniert auch offline).
 
-Comic-Header einbauen
-  Bild als  img/header-comic.jpg  ablegen (Seitenverhältnis ca. 3:1, z. B. 1800 × 600 px).
-  Es erscheint automatisch oben; solange die Datei fehlt, steht dort ein Platzhalter.
-  Anderes Seitenverhältnis? In style.css bei .hero-comic die Zeile "aspect-ratio: 3 / 1" anpassen.
+Comic im Header
+  img/soldering-santa.png (Illustration: Ceno, transparentes PNG) steht rechts neben der
+  Überschrift, auf dem Handy darüber. Austauschen: Datei ersetzen und in index.html bei
+  class="hero-comic" width/height an die neuen Pixelmaße anpassen.
 
 GitHub-Link
   In index.html nach  id="github-link"  suchen und  href="#"  durch die Repo-URL ersetzen,
