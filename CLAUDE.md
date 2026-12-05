@@ -100,7 +100,8 @@ Mit Netzteil volle Helligkeit (20 LEDs × max. 60 mA ≈ 1,2 A).
 ### 4. Repo-Pflege
 - [ ] `README.md` mit Foto, Kurzanleitung „Firmware aufspielen“, Links zu Aufbauanleitung (`docs/`) und Hardware.
 - [x] Lizenzen: Code MIT (`LICENSE`), Hardware + Doku CC BY-SA 4.0 (`LICENSE-HARDWARE-DOCS.md`). Neue Code-Dateien ohne extra Header, gilt repo-weit.
-- [ ] GitHub Pages für `docs/` aktivieren; Link in der Website (`id="github-link"`) eintragen.
+- [x] Link in der Website (`id="github-link"`) eingetragen. Repo ist öffentlich: https://github.com/janstermann/weihnachtsloeten-2026
+- [ ] Optional: GitHub Pages für `docs/` aktivieren (Website läuft bereits unter loeten.krankikom.de).
 - [ ] Optional: GitHub Action, die alle `.py` mit `python -m py_compile` (bzw. `mpy-cross`) prüft.
 
 ## Arbeitsweise

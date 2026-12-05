@@ -16,8 +16,8 @@ Comic im Header
   class="hero-comic" width/height an die neuen Pixelmaße anpassen.
 
 GitHub-Link
-  In index.html nach  id="github-link"  suchen und  href="#"  durch die Repo-URL ersetzen,
-  danach "(Link folgt)" löschen.
+  Steht in index.html bei  id="github-link". Zieht das Repo um (z. B. in die KRANKIKOM-Organisation),
+  dort href und die kleine Adresse dahinter anpassen.
 
 Abhaken-Funktion
   Die Häkchen bei den Schritten werden nur im Browser des Besuchers gespeichert (localStorage).
