@@ -19,3 +19,6 @@ __pycache__/
 tools/.cache/
 tools/flash-log.csv
 tools/.venv/
+
+# Partner-Logos (fremde Marken) nur auf den Pico, nicht ins Repo
+firmware/partner.py

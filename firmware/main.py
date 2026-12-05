@@ -325,6 +325,20 @@ try:
 except Exception as e:          # ohne logo.py steht dort einfach Text
     print("Logo:", e)
     LOGO = None
+# Optional: partner.py mit einem zweiten Logo (W, H, DATA wie logo.py, dazu TEXT, z. B. "loves").
+# Liegt die Datei auf dem Pico, wechselt das Ruhebild: krankikom-Logo -> TEXT -> Partner-Logo.
+try:
+    import partner
+    PARTNER = framebuf.FrameBuffer(bytearray(partner.DATA), partner.W, partner.H, framebuf.MONO_HLSB)
+    PARTNER_W, PARTNER_H = partner.W, partner.H
+    PARTNER_TEXT = getattr(partner, "TEXT", "loves")
+except ImportError:
+    PARTNER = None
+except Exception as e:
+    print("Partner-Logo:", e)
+    PARTNER = None
+IDLE = ((0, 4000), (1, 1500), (2, 4000))    # (Bild, Dauer in ms): 0 = krankikom, 1 = Text, 2 = Partner
+idle_i = 0; idle_until = None
 text_until = None               # bis wann der Status-Text stehen bleibt (None = Logo wird gezeigt)
 heart_big = None                # welches Herz gerade zu sehen ist
 
@@ -352,25 +366,47 @@ def status():                   # nach jeder Aenderung aufrufen
     oled.show()
     text_until = time.ticks_add(time.ticks_ms(), STATUS_MS)
 
-def logo_screen():
+def big_text(t, y):             # Text in doppelter Groesse, waagerecht mittig
+    fb = framebuf.FrameBuffer(bytearray(8 * len(t)), 8 * len(t), 8, framebuf.MONO_VLSB)
+    fb.text(t, 0, 0, 1)
+    x0 = (OLED_W - 16 * len(t)) // 2
+    for yy in range(8):
+        for xx in range(8 * len(t)):
+            if fb.pixel(xx, yy): oled.fill_rect(x0 + 2 * xx, y + 2 * yy, 2, 2, 1)
+
+def logo_screen(which=0):       # 0 = krankikom-Logo, 1 = Partner-Text, 2 = Partner-Logo
     global heart_big
+    area = YELLOW_Y if BIG else OLED_H                  # Hoehe des blauen Teils
     oled.fill(0)
-    if LOGO:
-        y = (YELLOW_Y - LOGO_H) // 2 if BIG else (OLED_H - LOGO_H) // 2   # mittig im blauen Teil
-        oled.blit(LOGO, (OLED_W - LOGO_W) // 2, y)
+    if which == 1:
+        big_text(PARTNER_TEXT, (area - 16) // 2)
+    elif which == 2:
+        oled.blit(PARTNER, (OLED_W - PARTNER_W) // 2, (area - PARTNER_H) // 2)
+    elif LOGO:
+        oled.blit(LOGO, (OLED_W - LOGO_W) // 2, (area - LOGO_H) // 2)
     else:
         oled.text("krankikom", 28, 12)
     oled.show()
     heart_big = None
 
+def idle_start():               # Ruhebild von vorn beginnen
+    global idle_i, idle_until
+    idle_i = 0
+    logo_screen(0)
+    idle_until = time.ticks_add(time.ticks_ms(), IDLE[0][1])
+
 def display_tick():             # einmal pro Frame aufrufen
-    global text_until, heart_big
+    global text_until, heart_big, idle_i, idle_until
     if not oled: return
     now = time.ticks_ms()
     if text_until is not None:
         if time.ticks_diff(now, text_until) < 0: return     # Status-Text steht noch
         text_until = None
-        logo_screen()
+        idle_start()
+    if PARTNER and idle_until is not None and time.ticks_diff(now, idle_until) >= 0:
+        idle_i = (idle_i + 1) % len(IDLE)               # naechstes Bild der Partner-Animation
+        logo_screen(IDLE[idle_i][0])
+        idle_until = time.ticks_add(now, IDLE[idle_i][1])
     if not BIG: return
     p = now % 1200              # Herzschlag "ba-bumm" etwa alle 1,2 s
     big = p < 120 or 240 <= p < 360
@@ -430,7 +466,7 @@ def buttons():
         press2 = None
 
 load()
-if oled: logo_screen()
+if oled: idle_start()
 beep(1000, 80)
 try:
     jingle()                    # Lautsprecher-Test beim Start

@@ -22,6 +22,9 @@ Auf den Pico gehören `main.py`, `config.py`, `ssd1306.py` und `logo.py`.
 - Fürs Herz wird nur der kleine Bildausschnitt neu gesendet (`show_part`), das ganze Bild bräuchte ~23 ms und würde die LEDs ruckeln lassen.
 - Das Logo stammt direkt aus dem KiCad-Layout (Rückseiten-Druck). Nach einer Logo-Änderung `python3 tools/logo_aus_kicad.py`
   ausführen, das erzeugt `logo.py` neu.
+- **Partner-Logo (optional):** Liegt eine `partner.py` auf dem Pico (Aufbau wie `logo.py`: `W`, `H`, `DATA`, dazu `TEXT`,
+  z. B. `"loves"`), wechselt das Ruhebild: krankikom-Logo (4 s) → `TEXT` groß (1,5 s) → Partner-Logo (4 s). Fremde Logos
+  nicht ins Repo legen (`partner.py` steht in `.gitignore`), nur auf den jeweiligen Pico kopieren.
 - Anderes Display als die Revision vorsieht (z. B. 128×64 am Prototyp)? In `config.py` `OLED_H = 64` eintragen.
 
 ## Hardware-Revision
