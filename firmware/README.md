@@ -60,6 +60,11 @@ python3 tools/flash_picos.py --board pico2       # alle Pico 2 ohne W
 
 Bei `--board pico2w` prüft das Skript, ob der Funkchip antwortet, und meldet einen Fehler, wenn ein Pico ohne W dazwischen war.
 
+**Nachbauten wie der Waveshare RP2350-Plus:** Die Kit-Firmware läuft darauf, WLAN aber nicht (Funkchip an anderen Pins).
+Das Skript erkennt solche Boards am größeren RP2350B-Chip, gibt nur eine Warnung aus und vermerkt „kein WLAN“ im Protokoll.
+Ab Werk läuft auf diesen Boards ein anderes Programm. Das Skript schickt es von selbst in den BOOTSEL-Modus.
+Klappt das nicht: Pico abziehen, BOOTSEL gedrückt halten und wieder einstecken.
+
 **Ablauf pro Pico:** einstecken → warten bis „FERTIG“ → abziehen. Neue Picos erscheinen von selbst als Laufwerk „RP2350“,
 BOOTSEL drücken ist nicht nötig. Ein Pico braucht etwa 20–40 Sekunden.
 

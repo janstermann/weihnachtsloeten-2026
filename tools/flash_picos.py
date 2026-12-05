@@ -61,15 +61,28 @@ def mp(port, *args, timeout=60, check=True):
 def mp_exec(port, code, timeout=30):
     return mp(port, "exec", code, timeout=timeout).strip()
 
-def serial_ports():
-    """Alle angeschlossenen Picos mit MicroPython (USB-Kennung 2e8a)."""
+def pico_ports(micropython=True):
+    """Angeschlossene Picos (USB-Hersteller 2e8a). micropython=True: nur MicroPython (Produkt 0005),
+    False: Picos mit anderem Programm, z. B. dem WLAN-Demo ab Werk (meist Produkt 0009)."""
     r = subprocess.run(MP + ["connect", "list"], capture_output=True, text=True, timeout=20)
     ports = []
     for line in r.stdout.splitlines():
         parts = line.split()
         if len(parts) >= 3 and parts[2].lower().startswith("2e8a:"):
-            ports.append(parts[0])
+            if (parts[2].lower() == "2e8a:0005") == micropython:
+                ports.append(parts[0])
     return ports
+
+def serial_ports():
+    return pico_ports(True)
+
+def touch_1200(port):
+    """Programme mit Pico-SDK starten in den BOOTSEL-Modus, wenn man den Port mit 1200 Baud oeffnet."""
+    import serial               # kommt mit mpremote (pyserial)
+    try:
+        serial.Serial(port, 1200).close()
+    except Exception:
+        pass                    # der Pico meldet sich dabei sofort ab, Fehler sind normal
 
 # ---------- BOOTSEL-Laufwerk ----------
 def bootsel_drives():
@@ -161,15 +174,19 @@ for f in os.listdir():
 """
 
 WLAN_CODE = """
+import machine
+chip = 'RP2350' + ('A' if machine.mem32[0x40000004] & 1 else 'B')   # SYSINFO PACKAGE_SEL
 try:
     import network
-    w = network.WLAN(network.STA_IF); w.active(True); print('WLAN ok', w.config('mac').hex())
+    w = network.WLAN(network.STA_IF); w.active(True); mac = w.config('mac').hex()
 except Exception as e:
-    print('WLAN fehlt', e)
+    mac = '000000000000'
+print('CHECK', chip, mac)
 """
 
 # ---------- ein Pico ----------
 def do_pico(port, args, build, fw_dir, hashes):
+    wlan_note = [""]
     info = mp_exec(port, "import sys, machine, binascii; v = sys.implementation.version; "
                          "print(getattr(sys.implementation, '_build', '?'), '%d.%d.%d' % v[:3], "
                          "binascii.hexlify(machine.unique_id()).decode())").split()
@@ -202,9 +219,17 @@ def do_pico(port, args, build, fw_dir, hashes):
     say("  geprueft: alle Dateien ok, config: HW_REV/OLED_H =", rev)
 
     if build == "RPI_PICO2_W":
-        w = mp_exec(port, WLAN_CODE)
-        say("  " + w)
-        if not w.startswith("WLAN ok"):
+        line = [l for l in mp_exec(port, WLAN_CODE).splitlines() if l.startswith("CHECK")][-1]
+        _, chip, mac = line.split()
+        if mac != "000000000000":
+            say("  WLAN ok, MAC", mac)
+        elif chip == "RP2350B":
+            # Nachbauten mit dem groesseren RP2350B (z. B. Waveshare RP2350-Plus) haben den Funkchip an
+            # anderen Pins. Die Kit-Firmware laeuft trotzdem, nur WLAN geht mit Standard-MicroPython nicht.
+            say("  ! WLAN antwortet nicht - Board mit RP2350B (z. B. Waveshare RP2350-Plus). Kit-Firmware laeuft,")
+            say("    WLAN-Funktionen spaeter aber nicht. Pico bitte markieren.")
+            wlan_note[0] = "kein WLAN (RP2350B)"
+        else:
             raise RuntimeError("Kein WLAN-Chip gefunden - ist das ein Pico 2 ohne W? Dann mit --board pico2 flashen.")
 
     mp(port, "reset", check=False, timeout=10)
@@ -212,8 +237,9 @@ def do_pico(port, args, build, fw_dir, hashes):
     with open(LOG, "a", newline="") as f:
         w = csv.writer(f)
         if f.tell() == 0:
-            w.writerow(["zeit", "id", "name", "board", "micropython", "hw_rev"])
-        w.writerow([datetime.datetime.now().isoformat(timespec="seconds"), uid, herz, build, MP_VERSION, args.rev])
+            w.writerow(["zeit", "id", "name", "board", "micropython", "hw_rev", "hinweis"])
+        w.writerow([datetime.datetime.now().isoformat(timespec="seconds"), uid, herz, build, MP_VERSION, args.rev,
+                    wlan_note[0]])
     return herz, port
 
 def main():
@@ -241,9 +267,18 @@ def main():
         while True:
             say("\n>> Pico einstecken ...")
             kind, dev = wait_for(lambda: (("bootsel", bootsel_drives()[0]) if bootsel_drives() else
-                                          ("serial", serial_ports()[0]) if serial_ports() else None),
+                                          ("serial", serial_ports()[0]) if serial_ports() else
+                                          ("other", pico_ports(False)[0]) if pico_ports(False) else None),
                                  24 * 3600, "Pico")
             try:
+                if kind == "other":
+                    say("  Pico mit anderem Programm (kein MicroPython) - schicke ihn in den BOOTSEL-Modus")
+                    touch_1200(dev)
+                    try:
+                        dev = wait_for(lambda: (bootsel_drives() or [None])[0], 15, "BOOTSEL-Laufwerk")
+                    except RuntimeError:
+                        raise RuntimeError("Pico reagiert nicht. Abziehen, BOOTSEL gedrueckt halten und wieder einstecken.")
+                    kind = "bootsel"
                 if kind == "bootsel":
                     say("  neuer Pico (BOOTSEL-Laufwerk %s)" % dev)
                     flash_uf2(dev, uf2)
@@ -258,7 +293,8 @@ def main():
             if args.once:
                 break
             say(">> Pico abziehen ...")
-            wait_for(lambda: not serial_ports() and not bootsel_drives(), 24 * 3600, "leerer USB-Port")
+            wait_for(lambda: not pico_ports(True) and not pico_ports(False) and not bootsel_drives(),
+                     24 * 3600, "leerer USB-Port")
     except KeyboardInterrupt:
         pass
     say("\n%d Pico(s) fertig. Protokoll: %s" % (count, LOG))

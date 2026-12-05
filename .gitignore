@@ -18,3 +18,4 @@ __pycache__/
 # Flash-Skript: Download-Cache und Protokoll
 tools/.cache/
 tools/flash-log.csv
+tools/.venv/

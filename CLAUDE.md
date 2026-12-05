@@ -59,6 +59,9 @@ Mit Netzteil volle Helligkeit (20 LEDs × max. 60 mA ≈ 1,2 A).
 - **OLED:** sitzt auf der Platine „kopfüber“ → `OLED_FLIP = True`. Treiber unterstützt 128×32 und 128×64 (`0xDA` wird passend gesetzt).
   Ein volles `oled.show()` dauert ~23 ms (1 KB über I2C) – nie in jedem Frame, laufende Animationen nur per `show_part()`.
 - Mikrofon: `MIC_GATE` (Rauschschwelle) und `MIC_FULL` (Vollausschlag) sind empirisch eingestellt.
+- **Pico-Nachbauten:** In den Kits stecken auch **Waveshare RP2350-Plus** (RP2350B, 16 MB, Funkchip an anderen Pins). Kit-Firmware läuft,
+  aber WLAN geht mit dem Standard-MicroPython `RPI_PICO2_W` dort nicht („Failed to start CYW43“). Ab Werk läuft darauf ein C-Demo
+  (USB `2e8a:0009`), das Flash-Skript schickt es per 1200-Baud-Trick in den BOOTSEL-Modus. Für Aufgabe 3 klären.
 - Alle Extras sind optional – die Firmware muss ohne Display, Mikro, Verstärker und ohne WLAN-Chip (Pico 2 ohne W) fehlerfrei laufen.
 
 ## Offene Aufgaben (Priorität von oben nach unten)
@@ -66,6 +69,8 @@ Mit Netzteil volle Helligkeit (20 LEDs × max. 60 mA ≈ 1,2 A).
 ### 1. Rev 1.1 anpassen (vor dem Event, muss auf allen 50 Picos laufen)
 - [ ] `USB_IS_LOW`: Rev 1.0 hatte SW3 falsch verdrahtet (`USB_IS_LOW = True`). In Rev 1.1 ist das korrigiert → `USB_IS_LOW = False`.
       **Am echten Rev-1.1-Board prüfen** (Schalter auf USB/DC, `pwr_det.value()` ausgeben).
+      2026-12-05 (Board im Herz, SW3 auf USB): GP22 mit Pull-up HIGH, mit Pull-down LOW → Pin offen, wie erwartet (USB = HIGH ✓).
+      **Noch offen:** Stellung Netzteil mit 5-V-Netzteil – dort muss SW3 GP22 auf GND ziehen (LOW). Erst das bestätigt `False` sicher.
 - [ ] OLED ist jetzt **128×64** (0,96", SSD1315, kompatibel zu SSD1306) statt 128×32. Layout fertig (Logo + Herz, Status 3 s,
       nur in Simulation getestet) → **am echten Display prüfen** (Flip, Kontrast, Lesbarkeit).
 - [x] Hardware-Revision als Konstante (`HW_REV = "1.1"`) in eine `config.py`, damit Rev 1.0 (Prototypen) weiter funktioniert.
