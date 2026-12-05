@@ -62,6 +62,9 @@ Mit Netzteil volle Helligkeit (20 LEDs × max. 60 mA ≈ 1,2 A).
 - **Pico-Nachbauten:** In den Kits stecken auch **Waveshare RP2350-Plus** (RP2350B, 16 MB, Funkchip an anderen Pins). Kit-Firmware läuft,
   aber WLAN geht mit dem Standard-MicroPython `RPI_PICO2_W` dort nicht („Failed to start CYW43“). Ab Werk läuft darauf ein C-Demo
   (USB `2e8a:0009`), das Flash-Skript schickt es per 1200-Baud-Trick in den BOOTSEL-Modus. Für Aufgabe 3 klären.
+- **RP2350 Rev. A2, Erratum E9:** Interne **Pull-downs** sind unzuverlässig (offener Pin bleibt bei ~2 V hängen und liest HIGH).
+  Firmware nutzt nur Pull-ups – so lassen. Für Erweiterungen an J6 externe Pull-downs (z. B. 10 kΩ) verwenden.
+  Original-Pico-2-W in den Kits haben A2 (gemessen 2026-12-05).
 - Alle Extras sind optional – die Firmware muss ohne Display, Mikro, Verstärker und ohne WLAN-Chip (Pico 2 ohne W) fehlerfrei laufen.
 
 ## Offene Aufgaben (Priorität von oben nach unten)
