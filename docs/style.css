@@ -129,6 +129,22 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
 .table-wrap { overflow-x: auto; margin: 1rem 0; }
 table { border-collapse: collapse; width: 100%; font-size: .95rem; }
 th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ringe { display: inline-flex; gap: 2px; margin-right: .4em; vertical-align: middle; padding: 3px 5px; border-radius: 6px; background: #e9dcc0; }
+.ringe i { display: block; width: 5px; height: 14px; border-radius: 1px; }
+ul.widerstaende { margin: .4rem 0; padding-left: 1.1rem; }
+ul.widerstaende li { margin: .25rem 0; }
+
+/* Tabellen auf dem Handy: jede Zeile als Karte, Spaltenname vor jedem Wert */
+@media (max-width: 640px) {
+  .table-wrap { overflow: visible; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  thead { display: none; }
+  tr { border: 1px solid var(--line); border-radius: 12px; padding: .5rem .75rem; margin: 0 0 .7rem; background: var(--bg); }
+  td { border: 0; padding: .2rem 0; }
+  td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: .85em; }
+  tr td:first-child { font-weight: 700; font-size: 1.02rem; padding-bottom: .3rem; }
+  tr td:first-child::before { content: none; }
+}
 th { background: var(--bg); font-weight: 700; white-space: nowrap; }
 td.dir { font-weight: 700; color: var(--red); }
 

@@ -124,10 +124,10 @@
         <tr><td>RGB-LED WS2812D (8 mm)</td><td>D1–D20</td><td>20</td><td>vorne</td><td>milchig weiß, 4 Beine</td><td class="dir">ja, Flachseite</td></tr>
         <tr><td>Keramikkondensator 100 nF</td><td>C1–C20 (vorne), C21 (hinten)</td><td>21</td><td>beide</td><td>kleine Scheibe, Aufdruck „104“</td><td>nein</td></tr>
         <tr><td>Taster</td><td>SW1, SW2</td><td>2</td><td>vorne</td><td>6 × 6 mm, 4 Beine</td><td>passt nur 2 Arten</td></tr>
-        <tr><td>Widerstand 330 Ω</td><td>R1</td><td>1</td><td>hinten</td><td>orange-orange-braun-gold (4 Ringe)</td><td>nein</td></tr>
-        <tr><td>Widerstand 100 Ω</td><td>R2</td><td>1</td><td>hinten</td><td>braun-schwarz-braun-gold (4 Ringe)</td><td>nein</td></tr>
-        <tr><td>Widerstand 1 MΩ</td><td>R3</td><td>1</td><td>hinten</td><td>braun-schwarz-schwarz-gelb-braun (5 Ringe)</td><td>nein</td></tr>
-        <tr><td>Schottky-Diode 1N5817</td><td>D21</td><td>1</td><td>hinten</td><td>schwarz mit silbernem Ring</td><td class="dir">ja, Ring</td></tr>
+        <tr><td>Widerstand 330 Ω</td><td>R1</td><td>1</td><td>hinten</td><td><span class="ringe"><i style="background:#f28c00"></i><i style="background:#f28c00"></i><i style="background:#7b4a1e"></i><i style="background:#c9a43a"></i></span>orange-orange-braun-gold (4 Ringe)</td><td>nein</td></tr>
+        <tr><td>Widerstand 100 Ω</td><td>R2</td><td>1</td><td>hinten</td><td><span class="ringe"><i style="background:#7b4a1e"></i><i style="background:#111"></i><i style="background:#7b4a1e"></i><i style="background:#c9a43a"></i></span>braun-schwarz-braun-gold (4 Ringe)</td><td>nein</td></tr>
+        <tr><td>Widerstand 1 MΩ</td><td>R3</td><td>1</td><td>hinten</td><td><span class="ringe"><i style="background:#7b4a1e"></i><i style="background:#111"></i><i style="background:#111"></i><i style="background:#f2d000"></i><i style="background:#7b4a1e"></i></span>braun-schwarz-schwarz-gelb-braun (5 Ringe)</td><td>nein</td></tr>
+        <tr><td>Schottky-Diode 1N5818</td><td>D21</td><td>1</td><td>hinten</td><td>schwarz mit silbernem Ring</td><td class="dir">ja, Ring</td></tr>
         <tr><td>IC-Sockel 14-polig + Chip 74HCT125</td><td>U2</td><td>1 + 1</td><td>hinten</td><td>Sockel und Chip haben eine Kerbe</td><td class="dir">ja, Kerbe</td></tr>
         <tr><td>Schiebeschalter</td><td>SW3 „Quelle“</td><td>1</td><td>hinten</td><td>kleiner Schalter, 6 Beine</td><td>nein</td></tr>
         <tr><td>Elko 470 µF</td><td>C22</td><td>1</td><td>hinten</td><td>Becher mit hellem Streifen</td><td class="dir">ja, Minus-Streifen</td></tr>
@@ -174,7 +174,12 @@
   <ol class="steps" data-group="back">
     <li data-step="1" style="--badge:#ff5a5f">
       <h4>Widerstände R1, R2, R3</h4>
-      <p>Beinchen direkt am Körper rechtwinklig abbiegen, einstecken, auf der anderen Seite leicht auseinanderbiegen, damit sie nicht herausfallen. <b>Nicht verwechseln:</b> R1 = 330 Ω, R2 = 100 Ω, R3 = 1 MΩ. Die Richtung ist egal.</p>
+      <p>Beinchen direkt am Körper rechtwinklig abbiegen, einstecken, auf der anderen Seite leicht auseinanderbiegen, damit sie nicht herausfallen. <b>Nicht verwechseln</b> – die Richtung ist egal:</p>
+      <ul class="widerstaende">
+        <li><b>R1 = 330 Ω:</b> <span class="ringe"><i style="background:#f28c00"></i><i style="background:#f28c00"></i><i style="background:#7b4a1e"></i><i style="background:#c9a43a"></i></span>orange-orange-braun-gold</li>
+        <li><b>R2 = 100 Ω:</b> <span class="ringe"><i style="background:#7b4a1e"></i><i style="background:#111"></i><i style="background:#7b4a1e"></i><i style="background:#c9a43a"></i></span>braun-schwarz-braun-gold</li>
+        <li><b>R3 = 1 MΩ:</b> <span class="ringe"><i style="background:#7b4a1e"></i><i style="background:#111"></i><i style="background:#111"></i><i style="background:#f2d000"></i><i style="background:#7b4a1e"></i></span>braun-schwarz-schwarz-gelb-braun (der einzige mit 5 Ringen)</li>
+      </ul>
     </li>
     <li data-step="2" style="--badge:#ffb400">
       <h4>Diode D21</h4>
@@ -444,6 +449,14 @@
     img.parentNode.insertBefore(a, img); a.appendChild(img);
   });
 })();
+
+// Tabellen auf dem Handy als Karten: jede Zelle bekommt ihre Spaltenueberschrift
+document.querySelectorAll('table').forEach(function (t) {
+  var k = [].map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent; });
+  t.querySelectorAll('tbody tr').forEach(function (tr) {
+    [].forEach.call(tr.children, function (td, i) { if (k[i]) td.setAttribute('data-label', k[i]); });
+  });
+});
 </script>
 </body>
 </html>
