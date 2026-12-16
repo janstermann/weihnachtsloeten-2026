@@ -124,9 +124,9 @@
         <tr><td>RGB-LED WS2812D (8 mm)</td><td>D1–D20</td><td>20</td><td>vorne</td><td>milchig weiß, 4 Beine</td><td class="dir">ja, Flachseite</td></tr>
         <tr><td>Keramikkondensator 100 nF</td><td>C1–C20 (vorne), C21 (hinten)</td><td>21</td><td>beide</td><td>kleine Scheibe, Aufdruck „104“</td><td>nein</td></tr>
         <tr><td>Taster</td><td>SW1, SW2</td><td>2</td><td>vorne</td><td>6 × 6 mm, 4 Beine</td><td>passt nur 2 Arten</td></tr>
-        <tr><td>Widerstand 330 Ω</td><td>R1</td><td>1</td><td>hinten</td><td>orange-orange-schwarz-schwarz-braun</td><td>nein</td></tr>
-        <tr><td>Widerstand 100 Ω</td><td>R2</td><td>1</td><td>hinten</td><td>braun-schwarz-schwarz-schwarz-braun</td><td>nein</td></tr>
-        <tr><td>Widerstand 1 MΩ</td><td>R3</td><td>1</td><td>hinten</td><td>braun-schwarz-schwarz-gelb-braun</td><td>nein</td></tr>
+        <tr><td>Widerstand 330 Ω</td><td>R1</td><td>1</td><td>hinten</td><td>orange-orange-braun-gold (4 Ringe)</td><td>nein</td></tr>
+        <tr><td>Widerstand 100 Ω</td><td>R2</td><td>1</td><td>hinten</td><td>braun-schwarz-braun-gold (4 Ringe)</td><td>nein</td></tr>
+        <tr><td>Widerstand 1 MΩ</td><td>R3</td><td>1</td><td>hinten</td><td>braun-schwarz-schwarz-gelb-braun (5 Ringe)</td><td>nein</td></tr>
         <tr><td>Schottky-Diode 1N5817</td><td>D21</td><td>1</td><td>hinten</td><td>schwarz mit silbernem Ring</td><td class="dir">ja, Ring</td></tr>
         <tr><td>IC-Sockel 14-polig + Chip 74HCT125</td><td>U2</td><td>1 + 1</td><td>hinten</td><td>Sockel und Chip haben eine Kerbe</td><td class="dir">ja, Kerbe</td></tr>
         <tr><td>Schiebeschalter</td><td>SW3 „Quelle“</td><td>1</td><td>hinten</td><td>kleiner Schalter, 6 Beine</td><td>nein</td></tr>
@@ -143,7 +143,7 @@
     <strong>Farbringe sind schwer zu lesen?</strong>
     <p>Kein Problem: Je nach Hersteller sehen die Farben unterschiedlich aus. Im Zweifel mit einem Multimeter messen oder bei uns fragen.</p>
   </div>
-  <p>Optionale Extras (Display, Mikrofon, Verstärker, Piezo …) liegen nur in manchen Tüten. Die baust du ganz am Ende ein, siehe <a href="#extras">Extras</a>.</p>
+  <p>Optionale Extras (Display, Mikrofon, Verstärker, Piezo …) sind nicht in der Tüte. Du bekommst sie <b>auf Wunsch bei Jan oder Dimi</b>. Eingebaut werden sie ganz am Ende, siehe <a href="#extras">Extras</a>.</p>
 </section>
 
 <!-- ===================================================== -->
@@ -348,7 +348,7 @@
 <section class="chapter" id="extras">
   <span class="chapter-num">Kapitel 10</span>
   <h2>Optionale Extras</h2>
-  <p class="intro">Nur wenn sie in deiner Tüte sind. Alle Module werden gesteckt, nicht direkt gelötet – du lötest nur die passenden Buchsenleisten ein.</p>
+  <p class="intro">Die Extras gibt es <b>auf Wunsch bei Jan oder Dimi</b>: einfach fragen. Alle Module werden gesteckt, nicht direkt gelötet – du lötest nur die passenden Buchsenleisten ein.</p>
   <figure><img src="img/plan-extras-rueckseite.jpg" alt="Positionen der optionalen Extras auf der Rückseite" loading="lazy"><figcaption>Extras auf der Rückseite (A–E)</figcaption></figure>
   <div class="extras">
     <article><h4><span class="tag">vorne</span>Display (J1)</h4><p>0,96"-OLED mit 4 Pins. Buchsenleiste vorne in J1 einlöten. Die Pin-Namen auf dem Display (GND, VCC, SCL, SDA) müssen zum Aufdruck passen. Das Display zeigt das krankikom-Logo mit einem schlagenden Herz. Drückst du eine Taste, erscheinen kurz Effekt, Helligkeit, Farbe und Stromquelle.</p></article>
@@ -385,11 +385,12 @@
 <section class="chapter" id="weiter">
   <span class="chapter-num">Kapitel 12</span>
   <h2>Weiter basteln</h2>
-  <p>Dein Herz ist ein kleiner Computer: ein Raspberry Pi Pico, programmiert in MicroPython. Die komplette Software, die Platinendaten und Beispiele zum Weitermachen findest du auf GitHub – zum Selber-Programmieren oder zum Tüfteln mit deinem KI-Assistenten.</p>
+  <p>Dein Herz ist ein kleiner Computer: ein Raspberry Pi Pico, programmiert in MicroPython. Die komplette Software, die Platinendaten und fertige WLAN-Beispiele (Ordner <code>examples/</code>) findest du auf GitHub – zum Selber-Programmieren oder zum Tüfteln mit deinem KI-Assistenten.</p>
   <ul>
     <li>Eigene Lichteffekte schreiben</li>
-    <li>Das Herz übers WLAN per Browser steuern (mit Pico W)</li>
+    <li>Das Herz übers WLAN per Handy steuern (mit Pico 2 W)</li>
     <li>Einbindung in Home Assistant per MQTT</li>
+    <li>Countdown bis Heiligabend oder Wetter-Anzeige mit Daten aus dem Internet</li>
     <li>Eigene Sensoren und Erweiterungen an J6 anschließen</li>
   </ul>
   <p><a href="https://github.com/janstermann/weihnachtsloeten-2026" id="github-link"><b>→ Zum GitHub-Repository</b></a> <small>(github.com/janstermann/weihnachtsloeten-2026)</small></p>

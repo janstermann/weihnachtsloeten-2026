@@ -11,6 +11,7 @@ und MicroPython-Firmware mit 14 Lichteffekten.
 
 - **Aufbauanleitung:** [`docs/index.html`](docs/index.html) – Schritt für Schritt, mit Löt-Grundlagen und Sicherheitstipps
 - **Firmware:** [`firmware/`](firmware/) – MicroPython für den Pico
+- **WLAN-Beispiele:** [`examples/`](examples/) – Web-App fürs Handy, Home Assistant per MQTT, Adventskalender, Wetter-Herz (Pico 2 W)
 - **Hardware:** [`hardware/`](hardware/) – KiCad-Projekt (Rev 1.1), Fertigungsdaten, Einkaufslisten
 
 ## Firmware aufspielen (Kurzfassung)

@@ -22,6 +22,7 @@ firmware/        MicroPython-Firmware (läuft auf dem Pico)
   wokwi/         Simulation (wokwi.com) – Stand Rev 1.0
 hardware/        KiCad 10 Projekt Rev 1.1 (Schaltplan, Layout, eigene Footprints), Fertigungsdaten, Einkaufslisten
 tools/           Hilfsskripte für den Computer (nicht auf den Pico), z. B. Logo aus KiCad erzeugen
+examples/        WLAN-Beispiele (Web-App, Home Assistant, Adventskalender, Wetter) – eigenständig, nur Pico 2 W
 docs/            Aufbauanleitung als statische Website (index.html) – kann per GitHub Pages veröffentlicht werden
 ```
 
@@ -89,6 +90,9 @@ Mit Netzteil volle Helligkeit (20 LEDs × max. 60 mA ≈ 1,2 A).
 - [ ] Doku „Deinen ersten Effekt schreiben“ (Schritt für Schritt mit Thonny und mit `mpremote`).
 
 ### 3. WLAN-Features (nur Pico 2 W, sauber abschaltbar)
+- [x] Eigenständige Beispiele in `examples/` (2026-12-16): `wlan_web.py` (Web-App, AP-Fallback), `mqtt_homeassistant.py`
+      (HA-Discovery: Licht + Event Taste 2), `adventskalender.py` (NTP), `wetter.py` (open-meteo). Gemeinsame Helfer in
+      `herz_basis.py`. Laufen neben der Kit-Firmware (`mpremote run`), nur in Simulation getestet → am echten Pico 2 W prüfen.
 - [ ] Auf `uasyncio` umstellen, LED-Takt ~50 fps beibehalten, Tasten weiter reaktionsschnell.
 - [ ] WLAN-Zugang über `secrets.py` (**in .gitignore**), Fallback: Access-Point-Modus mit Einrichtungsseite. Hostname/mDNS z. B. `herz-XXXX`.
 - [ ] **Web-App** auf dem Pico: Effekt wählen, Helligkeit, Farbe (Hue), Show-Modus, Status; schlankes HTML/JS aus dem Flash. Kleine REST-API
