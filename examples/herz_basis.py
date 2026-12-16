@@ -67,6 +67,15 @@ def name():
     return "herz-" + binascii.hexlify(machine.unique_id()).decode()[-4:]
 
 
+def _schnell(w):
+    """WLAN-Stromsparen aus: Sonst schlaeft der Funkchip zwischen den Paketen
+    und jede Antwort braucht spuerbar laenger (die Web-App wirkt dann zaeh)."""
+    try:
+        w.config(pm=0xa11140)                   # = WLAN.PM_NONE
+    except Exception:
+        pass
+
+
 def _ip(w):
     try:
         return w.ipconfig("addr4")[0]
@@ -88,6 +97,7 @@ def wlan_verbinden(timeout=20, ap_erlaubt=True):
     if ssid:
         w = network.WLAN(network.STA_IF)
         w.active(True)
+        _schnell(w)
         w.connect(ssid, geheim("WLAN_PASSWORT"))
         print("Verbinde mit", ssid, "...")
         t0, k = time.ticks_ms(), 0
@@ -108,6 +118,7 @@ def wlan_verbinden(timeout=20, ap_erlaubt=True):
     ap = network.WLAN(network.AP_IF)
     ap.config(essid=name(), password=geheim("AP_PASSWORT", "weihnachten"))
     ap.active(True)
+    _schnell(ap)
     while not ap.active():
         time.sleep_ms(100)
     ip = _ip(ap)

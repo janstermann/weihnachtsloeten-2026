@@ -107,11 +107,12 @@ button.an{background:#e0b44a;color:#111}input{width:100%}label{display:block;mar
 <p id="info"></p><p><a href="/editor" style="color:#e0b44a">&#127912; Eigenen Effekt basteln</a></p>
 <script>
 const EFF=EFFEKTE;
-function set(q){fetch('/api/set?'+q).then(r=>r.json()).then(zeig)}
+let laeuft=false,naechste=null;
+function set(q){if(laeuft){naechste=q;return}laeuft=true;fetch('/api/set?'+q).then(r=>r.json()).then(zeig).finally(()=>{laeuft=false;if(naechste){const n=naechste;naechste=null;set(n)}})}
 function zeig(s){document.getElementById('fx').innerHTML=EFF.map(e=>'<button class="'+(e==s.effekt?'an':'')+'" onclick="set(\\'effekt='+e+'\\')">'+e+'</button>').join('');
  farbe.value='#'+s.farbe;hell.value=s.hell;info.textContent=s.usb?'USB: Helligkeit begrenzt':'Netzteil'}
 farbe.oninput=e=>set('farbe='+e.target.value.slice(1));hell.onchange=e=>set('hell='+e.target.value);
-function lade(){fetch('/api/state').then(r=>r.json()).then(zeig)}lade();setInterval(lade,2000);
+function lade(){if(!laeuft&&!document.hidden)fetch('/api/state').then(r=>r.json()).then(zeig)}lade();setInterval(lade,5000);
 </script></body></html>"""
 
 # Umriss der Platine und Goldflaeche der Vorderseite (in mm, wie POS - aus den Fertigungsdaten erzeugt)
@@ -185,7 +186,9 @@ function loeschen(){if(bilder.length>1){bilder.splice(akt,1);akt=Math.max(0,akt-
 let wartet=null;
 function senden(vorschau,speichern){return fetch('/api/anim',{method:'POST',headers:{'Content-Type':'application/json'},
  body:JSON.stringify({bilder:bilder,ms:+ms.value,blenden:blenden.checked,vorschau:vorschau,speichern:!!speichern})})}
-function vorschauSenden(){clearTimeout(wartet);wartet=setTimeout(()=>senden(timer?null:akt),120)}
+let unterwegs=false,nochmal=false;
+function vorschauSenden(){clearTimeout(wartet);wartet=setTimeout(schicke,60)}
+function schicke(){if(unterwegs){nochmal=true;return}unterwegs=true;senden(timer?null:akt).finally(()=>{unterwegs=false;if(nochmal){nochmal=false;schicke()}})}
 function stop(){if(timer){clearInterval(timer);timer=null;play.classList.remove('an');play.innerHTML='&#9654; Abspielen'}}
 function abspielen(){if(timer){stop();zeichnen();senden(akt);return}
  let k=0;timer=setInterval(()=>{zeichnen(k%bilder.length);k++},+ms.value);play.classList.add('an');play.innerHTML='&#9632; Stopp';senden(null)}
