@@ -1,6 +1,8 @@
-# CLAUDE.md – Weihnachtslöten 2026 „Das leuchtende Herz“
+# CLAUDE.md
 
-Kontext für Claude (und andere KI-Assistenten), die an diesem Repo arbeiten. Menschen lesen besser zuerst die README.md.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+**Weihnachtslöten 2026 – „Das leuchtende Herz“.** Kontext für Claude (und andere KI-Assistenten), die an diesem Repo arbeiten. Menschen lesen besser zuerst die README.md.
 
 ## Was ist das?
 
@@ -24,6 +26,32 @@ hardware/        KiCad 10 Projekt Rev 1.1 (Schaltplan, Layout, eigene Footprints
 tools/           Hilfsskripte für den Computer (nicht auf den Pico), z. B. Logo aus KiCad erzeugen
 docs/            Aufbauanleitung als statische Website (index.html) – kann per GitHub Pages veröffentlicht werden
 ```
+
+## Befehle
+
+Es gibt keinen Build, keine Tests und keinen Linter. `firmware/*.py` importiert `machine`, `neopixel` usw. und läuft nur auf dem Pico
+(oder in der Wokwi-Simulation), nicht unter CPython.
+
+```
+python3 -m py_compile firmware/*.py tools/*.py                      # Syntax prüfen (einzige lokale Prüfung)
+mpremote connect auto run firmware/main.py                          # einmal ausführen, ohne zu kopieren (config.py etc. müssen schon drauf sein)
+mpremote cp firmware/main.py firmware/config.py firmware/ssd1306.py firmware/logo.py : && mpremote reset
+python3 tools/flash_picos.py --board pico2w [--rev 1.0] [--oled-h 64] [--once] [--clean]   # Massen-Flashen fürs Event
+python3 tools/logo_aus_kicad.py [breite]                            # firmware/logo.py aus B.SilkS im .kicad_pcb neu erzeugen
+```
+
+## Kopplungen, die man leicht übersieht
+
+- **Dateiliste auf dem Pico** steht an drei Stellen: `FILES` in `tools/flash_picos.py`, der `mpremote cp`-Befehl in `README.md`
+  und die Tabelle in `firmware/README.md`. Neue Firmware-Dateien (z. B. beim Aufteilen von `main.py`, Aufgabe 2) überall eintragen.
+- `flash_picos.py` schreibt `HW_REV` und `OLED_H` per Regex in eine Kopie von `config.py` (`^HW_REV = "…"`, `^OLED_H = …`).
+  Diese Zeilen-Formate in `config.py` nicht ändern.
+- `main.py` holt alles per `from config import *` – Konstanten aus `config.py` sind dort globale Namen.
+- **Effekt-Schnittstelle:** `fx_name(t)` bekommt den Frame-Zähler `t` (+1 alle 20 ms) und liefert eine Liste mit `N` RGB-Tupeln
+  (0–255, Floats ok). Helligkeit, USB-Limit und Farbdrehung macht `show()` danach – Effekte rechnen immer mit voller Helligkeit.
+  Registrieren durch Eintrag in `EFFECTS` (Name, Funktion); der Name erscheint auf dem OLED.
+- `state.txt` speichert Effekt und Farbdrehung **per Index** in `EFFECTS`. Effekte umsortieren oder dazwischen einfügen verschiebt
+  gespeicherte Einstellungen auf den Picos – neue Effekte möglichst hinten anhängen.
 
 ## Hardware (Rev 1.1 – die Version in den Kits)
 
