@@ -91,7 +91,8 @@ Mit Netzteil volle Helligkeit (20 LEDs × max. 60 mA ≈ 1,2 A).
 
 ### 3. WLAN-Features (nur Pico 2 W, sauber abschaltbar)
 - [x] Eigenständige Beispiele in `examples/` (2026-12-16): `wlan_web.py` (Web-App, AP-Fallback), `mqtt_homeassistant.py`
-      (HA-Discovery: Licht + Event Taste 2), `adventskalender.py` (NTP), `wetter.py` (open-meteo). Gemeinsame Helfer in
+      (HA-Discovery: Licht + Event Taste 2), `adventskalender.py` (NTP), `wetter.py` (open-meteo), `laufschrift.py` (OLED-Laufschrift, Text per Web,
+      2026-12-17 am echten Pico 2 W im Büro-WLAN getestet). Gemeinsame Helfer in
       `herz_basis.py`. Laufen neben der Kit-Firmware (`mpremote run`), nur in Simulation getestet → am echten Pico 2 W prüfen.
 - [ ] Auf `uasyncio` umstellen, LED-Takt ~50 fps beibehalten, Tasten weiter reaktionsschnell.
 - [ ] WLAN-Zugang über `secrets.py` (**in .gitignore**), Fallback: Access-Point-Modus mit Einrichtungsseite. Hostname/mDNS z. B. `herz-XXXX`.
@@ -106,7 +107,8 @@ Mit Netzteil volle Helligkeit (20 LEDs × max. 60 mA ≈ 1,2 A).
 - [x] Lizenzen: Code MIT (`LICENSE`), Hardware + Doku CC BY-SA 4.0 (`LICENSE-HARDWARE-DOCS.md`). Neue Code-Dateien ohne extra Header, gilt repo-weit.
 - [x] Link in der Website (`id="github-link"`) eingetragen. Repo ist öffentlich: https://github.com/janstermann/weihnachtsloeten-2026
 - [ ] Optional: GitHub Pages für `docs/` aktivieren (Website läuft bereits unter loeten.krankikom.de).
-- [ ] Optional: GitHub Action, die alle `.py` mit `python -m py_compile` (bzw. `mpy-cross`) prüft.
+- [x] GitHub Action `.github/workflows/pruefen.yml`: firmware/ + examples/ mit `mpy-cross` 1.29, tools/ mit `py_compile`.
+- [x] `CONTRIBUTING.md`: Beiträge per Fork + Pull Request (Repo gehört janstermann, keine Collaborators).
 
 ## Arbeitsweise
 

@@ -12,6 +12,7 @@ oder einem Reset startet wieder die normale Firmware.
 | `mqtt_homeassistant.py` | **Home Assistant:** Das Herz erscheint automatisch als Licht (an/aus, Farbe, Helligkeit, Effekte), Taste SW2 als Ereignis für Automationen. |
 | `adventskalender.py` | **Countdown bis Heiligabend:** Uhrzeit per Internet (NTP), pro Tag eine flackernde Kerze. |
 | `wetter.py` | **Wetter-Herz:** Holt das aktuelle Wetter von open-meteo.com. Farbe = Temperatur, dazu fallen Regentropfen oder Schneeflocken. |
+| `laufschrift.py` | **Laufschrift:** Großer Text läuft übers Display, das Herz leuchtet rot-gold im Herzschlag. Text per Handy änderbar (mit WLAN) oder oben in der Datei. Ä/Ö/Ü und ♥ gehen auch. |
 | `herz_basis.py` | Gemeinsame Helfer: WLAN verbinden, LEDs anzeigen (mit USB-Strombegrenzung), Farben, Tasten. |
 | `secrets_beispiel.py` | Vorlage für deine WLAN- und MQTT-Zugangsdaten. |
 

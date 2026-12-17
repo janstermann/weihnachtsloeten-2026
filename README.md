@@ -29,6 +29,10 @@ und MicroPython-Firmware mit 14 Lichteffekten.
 Eigene Effekte, Steuerung per Browser, Home Assistant über MQTT … – Ideen und offene Baustellen stehen in [`CLAUDE.md`](CLAUDE.md).
 Die Datei ist auch eine gute Startlektüre für deinen KI-Assistenten.
 
+## Mitmachen
+
+Eigene Effekte, Beispiele oder Verbesserungen sind willkommen – per Pull Request. Wie das geht, steht in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Lizenz
 
 Code (`firmware/`): MIT, siehe [`LICENSE`](LICENSE). Hardware und Doku: CC BY-SA 4.0, siehe [`LICENSE-HARDWARE-DOCS.md`](LICENSE-HARDWARE-DOCS.md).
